@@ -221,42 +221,64 @@
    DARK THEME
 =================================== */
 
-#theme-toggle {
+#theme-selector {
     position: fixed;
     top: 18px;
     right: 20px;
     z-index: 1000;
-    min-height: 42px;
-    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px 7px 13px;
     color: #315b91;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid #d8e6fa;
-    border-radius: 24px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(35, 55, 85, 0.12);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#theme-selector label {
+    font-size: 0.82rem;
+    font-weight: 750;
+}
+
+#theme-select {
+    min-height: 34px;
+    max-width: 145px;
+    padding: 6px 28px 6px 10px;
+    color: #244f87;
+    background-color: #f4f7fc;
+    border: 1px solid #d8e6fa;
+    border-radius: 9px;
     font: inherit;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 750;
     cursor: pointer;
-    box-shadow: 0 5px 18px rgba(35, 55, 85, 0.12);
-    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-#theme-toggle:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(35, 55, 85, 0.17);
-}
-
-#theme-toggle:focus-visible {
+#theme-select:focus-visible {
     outline: 3px solid #78a8ed;
     outline-offset: 3px;
 }
 
 @media (max-width: 520px) {
-    #theme-toggle {
+    #theme-selector {
         top: 10px;
         right: 10px;
-        min-height: 38px;
-        padding: 8px 12px;
-        font-size: 0.78rem;
+        gap: 6px;
+        padding: 5px 7px 5px 9px;
+    }
+
+    #theme-selector label {
+        font-size: 0.74rem;
+    }
+
+    #theme-select {
+        min-height: 32px;
+        max-width: 125px;
+        padding: 5px 23px 5px 7px;
+        font-size: 0.76rem;
     }
 }
 
@@ -459,18 +481,18 @@ body[data-theme="dark"] .menu-button {
     border-color: #405b7e;
 }
 
-body[data-theme="dark"] #theme-toggle {
+body[data-theme="dark"] #theme-selector {
     color: #f5d58d;
     background: #263449;
     border-color: #52627a;
 }
 
-body[data-theme="dark"] #theme-toggle:hover {
+body[data-theme="dark"] #theme-selector:hover {
     background: #34445c;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #theme-toggle {
+    #theme-selector {
         transition: none;
     }
 }
@@ -748,14 +770,14 @@ body[data-theme="cyberpunk"] .menu-button {
     border: 1px solid #3b6687;
 }
 
-body[data-theme="cyberpunk"] #theme-toggle {
+body[data-theme="cyberpunk"] #theme-selector {
     color: #00f5ff;
     background: rgba(17, 20, 42, 0.96);
     border: 1px solid #00cbd8;
     box-shadow: 0 0 16px rgba(0, 229, 245, 0.18);
 }
 
-body[data-theme="cyberpunk"] #theme-toggle:hover {
+body[data-theme="cyberpunk"] #theme-selector:hover {
     color: #ffffff;
     background: #24294b;
     box-shadow: 0 0 22px rgba(0, 229, 245, 0.3);
@@ -773,4 +795,32 @@ body[data-theme="cyberpunk"] input:focus-visible {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
+}
+
+/* Theme dropdown colours follow the selected theme. */
+body[data-theme="dark"] #theme-select {
+    color: #f5d58d;
+    background-color: #1c293d;
+    border-color: #52627a;
+}
+
+body[data-theme="cyberpunk"] #theme-selector {
+    color: #00f5ff;
+    background: rgba(17, 20, 42, 0.96);
+    border-color: #00cbd8;
+    box-shadow: 0 0 16px rgba(0, 229, 245, 0.18);
+}
+
+body[data-theme="cyberpunk"] #theme-select {
+    color: #00f5ff;
+    background-color: #171a34;
+    border-color: #3b6687;
+}
+
+body[data-theme="cyberpunk"] #theme-selector:hover {
+    box-shadow: 0 0 22px rgba(0, 229, 245, 0.3);
+}
+
+body[data-theme="cyberpunk"] #theme-select:focus-visible {
+    outline-color: #ff4db8;
 }
