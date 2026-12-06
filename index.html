@@ -9,7 +9,7 @@
     <title>Computer Simulator</title>
 
     <link rel="stylesheet" href="style.css?v=4">
-    <link rel="stylesheet" href="results.css?v=6">
+    <link rel="stylesheet" href="results.css?v=7">
 </head>
 
 <body>
@@ -42,6 +42,12 @@
         <div class="learn-button-container">
             <button id="learn-button" onclick="openLearnHardware()">
                 Learn Hardware
+            </button>
+        </div>
+
+        <div class="achievement-menu-container">
+            <button id="achievements-menu-button" onclick="openAchievements()">
+                🏆 Achievements
             </button>
         </div>
 
@@ -213,6 +219,8 @@
 
         <p id="result-missed"></p>
 
+        <div id="achievement-unlocks" aria-live="polite"></div>
+
 
         <!-- RESULT BUTTONS -->
         <div class="result-buttons">
@@ -264,8 +272,23 @@
     </div>
 
 
+    <!-- ACHIEVEMENTS SCREEN -->
+    <div id="achievements-screen" style="display: none;">
+        <div class="achievements-heading">
+            <span class="achievements-eyebrow">YOUR PROGRESS</span>
+            <h1>Achievements</h1>
+            <p>Every completed quiz is another step forward.</p>
+        </div>
+
+        <div id="achievement-stats" class="achievement-stats"></div>
+        <div id="achievement-grid" class="achievement-grid"></div>
+
+        <button id="achievements-back" onclick="goMenu()">Back to Main Menu</button>
+    </div>
+
+
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
 
 </body>
 
