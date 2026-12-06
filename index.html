@@ -9,7 +9,7 @@
     <title>Computer Simulator</title>
 
     <link rel="stylesheet" href="style.css?v=4">
-    <link rel="stylesheet" href="results.css?v=7">
+    <link rel="stylesheet" href="results.css?v=8">
 </head>
 
 <body>
@@ -48,6 +48,12 @@
         <div class="achievement-menu-container">
             <button id="achievements-menu-button" onclick="openAchievements()">
                 🏆 Achievements
+            </button>
+        </div>
+
+        <div class="dashboard-menu-container">
+            <button id="dashboard-menu-button" onclick="openDashboard()">
+                📊 Learning Dashboard
             </button>
         </div>
 
@@ -287,8 +293,33 @@
     </div>
 
 
+    <!-- LEARNING DASHBOARD -->
+    <div id="dashboard-screen" style="display: none;">
+        <div class="dashboard-heading">
+            <span class="dashboard-eyebrow">YOUR LEARNING JOURNEY</span>
+            <h1>Learning Dashboard</h1>
+            <p>A snapshot of your quiz progress and hardware knowledge.</p>
+        </div>
+
+        <div id="dashboard-stats" class="dashboard-stats"></div>
+
+        <section class="dashboard-section">
+            <h2>Difficulty Progress</h2>
+            <p class="dashboard-section-description">Complete a quiz in each level to mark it as explored.</p>
+            <div id="dashboard-levels" class="dashboard-levels"></div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Recent Quizzes</h2>
+            <div id="dashboard-history" class="dashboard-history"></div>
+        </section>
+
+        <button id="dashboard-back" onclick="goMenu()">Back to Main Menu</button>
+    </div>
+
+
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
 
 </body>
 
