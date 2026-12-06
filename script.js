@@ -271,6 +271,226 @@ let hintUsed = false;
 const el = id => document.getElementById(id);
 
 
+/* ===================================
+   ACHIEVEMENT SYSTEM
+=================================== */
+
+const ACHIEVEMENT_STORAGE_KEY = "computerSimulatorAchievements";
+
+const achievementDefinitions = [
+    {
+        id: "first-quiz",
+        icon: "🚀",
+        title: "First Steps",
+        description: "Complete your first quiz.",
+        goal: 1,
+        progress: stats => stats.completedQuizzes
+    },
+    {
+        id: "perfect-score",
+        icon: "🎯",
+        title: "Perfect Identification",
+        description: "Get every question correct in a quiz.",
+        goal: 1,
+        progress: stats => stats.perfectScores
+    },
+    {
+        id: "difficulty-explorer",
+        icon: "🧭",
+        title: "Difficulty Explorer",
+        description: "Complete Easy, Medium and Hard levels.",
+        goal: 3,
+        progress: stats => stats.levelsCompleted.length
+    },
+    {
+        id: "dedicated-learner",
+        icon: "📚",
+        title: "Dedicated Learner",
+        description: "Complete 10 quizzes.",
+        goal: 10,
+        progress: stats => stats.completedQuizzes
+    },
+    {
+        id: "consistent-performer",
+        icon: "⭐",
+        title: "Consistent Performer",
+        description: "Score at least 80% in three quizzes.",
+        goal: 3,
+        progress: stats => stats.highScoreQuizzes
+    }
+];
+
+function getAchievementStats() {
+    const defaults = {
+        completedQuizzes: 0,
+        perfectScores: 0,
+        levelsCompleted: [],
+        highScoreQuizzes: 0,
+        bestScore: 0,
+        unlocked: []
+    };
+
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(ACHIEVEMENT_STORAGE_KEY) || "null"
+        );
+
+        if (!saved || typeof saved !== "object") return defaults;
+
+        return {
+            ...defaults,
+            ...saved,
+            levelsCompleted: Array.isArray(saved.levelsCompleted)
+                ? saved.levelsCompleted
+                : [],
+            unlocked: Array.isArray(saved.unlocked)
+                ? saved.unlocked
+                : []
+        };
+    } catch (error) {
+        console.warn("Achievement progress could not be read:", error);
+        return defaults;
+    }
+}
+
+function saveAchievementStats(stats) {
+    try {
+        localStorage.setItem(
+            ACHIEVEMENT_STORAGE_KEY,
+            JSON.stringify(stats)
+        );
+    } catch (error) {
+        console.warn("Achievement progress could not be saved:", error);
+    }
+}
+
+function recordQuizAchievementProgress() {
+    const stats = getAchievementStats();
+    const percent = Math.round(score / questions.length * 100);
+
+    stats.completedQuizzes++;
+
+    if (percent === 100) stats.perfectScores++;
+    if (percent >= 80) stats.highScoreQuizzes++;
+    if (percent > stats.bestScore) stats.bestScore = percent;
+
+    if (!stats.levelsCompleted.includes(levelName)) {
+        stats.levelsCompleted.push(levelName);
+    }
+
+    const newlyUnlocked = [];
+
+    achievementDefinitions.forEach(achievement => {
+        const earned = achievement.progress(stats) >= achievement.goal;
+
+        if (earned && !stats.unlocked.includes(achievement.id)) {
+            stats.unlocked.push(achievement.id);
+            newlyUnlocked.push(achievement);
+        }
+    });
+
+    saveAchievementStats(stats);
+    return newlyUnlocked;
+}
+
+function renderAchievementUnlocks(newlyUnlocked) {
+    const container = el("achievement-unlocks");
+    if (!container) return;
+
+    container.replaceChildren();
+
+    if (!newlyUnlocked.length) return;
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Achievement unlocked!";
+    container.appendChild(heading);
+
+    newlyUnlocked.forEach(achievement => {
+        const card = document.createElement("div");
+        card.className = "achievement-unlock-card";
+
+        const icon = document.createElement("span");
+        icon.className = "achievement-unlock-icon";
+        icon.textContent = achievement.icon;
+
+        const details = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = achievement.title;
+
+        const description = document.createElement("p");
+        description.textContent = achievement.description;
+
+        details.append(title, description);
+        card.append(icon, details);
+        container.appendChild(card);
+    });
+}
+
+function openAchievements() {
+    renderAchievements();
+    showScreen("achievements");
+}
+
+function renderAchievements() {
+    const stats = getAchievementStats();
+    const grid = el("achievement-grid");
+    const total = achievementDefinitions.length;
+    const unlockedCount = stats.unlocked.length;
+
+    el("achievement-stats").innerHTML =
+        '<div class="achievement-stat"><strong>' + stats.completedQuizzes +
+        '</strong><span>Quizzes completed</span></div>' +
+        '<div class="achievement-stat"><strong>' + stats.bestScore +
+        '%</strong><span>Best score</span></div>' +
+        '<div class="achievement-stat"><strong>' + unlockedCount + ' / ' + total +
+        '</strong><span>Badges unlocked</span></div>';
+
+    grid.replaceChildren();
+
+    achievementDefinitions.forEach(achievement => {
+        const progress = Math.min(
+            achievement.progress(stats),
+            achievement.goal
+        );
+        const unlocked = stats.unlocked.includes(achievement.id);
+        const card = document.createElement("article");
+        card.className = "achievement-card" + (unlocked ? " unlocked" : "");
+
+        const icon = document.createElement("div");
+        icon.className = "achievement-icon";
+        icon.textContent = achievement.icon;
+
+        const status = document.createElement("span");
+        status.className = "achievement-status";
+        status.textContent = unlocked ? "UNLOCKED" : "LOCKED";
+
+        const title = document.createElement("h2");
+        title.textContent = achievement.title;
+
+        const description = document.createElement("p");
+        description.textContent = achievement.description;
+
+        const progressText = document.createElement("div");
+        progressText.className = "achievement-progress-text";
+        progressText.textContent = unlocked
+            ? "Completed"
+            : progress + " / " + achievement.goal;
+
+        const progressTrack = document.createElement("div");
+        progressTrack.className = "achievement-progress-track";
+
+        const progressBar = document.createElement("div");
+        progressBar.className = "achievement-progress-bar";
+        progressBar.style.width =
+            (progress / achievement.goal * 100) + "%";
+
+        progressTrack.appendChild(progressBar);
+        card.append(icon, status, title, description, progressText, progressTrack);
+        grid.appendChild(card);
+    });
+}
+
+
 // Fisher-Yates shuffle
 function shuffle(list) {
 
@@ -312,6 +532,9 @@ function showScreen(name) {
 
     el("review-screen").style.display =
         name === "review" ? "block" : "none";
+
+    el("achievements-screen").style.display =
+        name === "achievements" ? "block" : "none";
 }
 
 
@@ -589,6 +812,8 @@ function showResult() {
     el("result-missed").textContent =
         "Review these: " + [...new Set(missed)].join(", ");
 
+    const newlyUnlocked = recordQuizAchievementProgress();
+    renderAchievementUnlocks(newlyUnlocked);
 
     showScreen("results");
 }
