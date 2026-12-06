@@ -420,7 +420,7 @@ function recordQuizAchievementProgress() {
 
 function recordComponentAnswer(imagePath, correct) {
     const stats = getAchievementStats();
-    const componentId = imagePath.split("/").pop().replace(/\\.jpg$/i, "");
+    const componentId = imagePath.split("/").pop().replace(/\.jpg$/i, "");
 
     if (!componentId) return;
 
@@ -510,6 +510,7 @@ function renderDashboard() {
         empty.className = "dashboard-empty";
         empty.textContent = "Your completed quizzes will appear here.";
         history.appendChild(empty);
+        renderHardwareMastery(stats);
         return;
     }
 
