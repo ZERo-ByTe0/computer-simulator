@@ -257,6 +257,8 @@ let difficulty = "";
 let levelName = "";
 
 let missed = [];
+let userAnswers = [];
+let reviewIndex = 0;
 
 let hints = 3;
 let hintUsed = false;
@@ -307,6 +309,9 @@ function showScreen(name) {
 
     el("results-screen").style.display =
         name === "results" ? "block" : "none";
+
+    el("review-screen").style.display =
+        name === "review" ? "block" : "none";
 }
 
 
@@ -341,6 +346,8 @@ function startGame(level) {
     currentQuestion = 0;
     score = 0;
     missed = [];
+    userAnswers = [];
+    reviewIndex = 0;
     hints = 3;
 
     showScreen("quiz");
@@ -473,6 +480,16 @@ function checkAnswer(selectedIndex) {
 
     const correct = options[selectedIndex] === q.answer;
 
+    // Keep the original answer and option order for the review screen.
+    userAnswers[currentQuestion] = {
+        question: q.question,
+        image: q.image,
+        answer: q.answer,
+        explanation: q.explanation,
+        options: [...options],
+        selectedAnswer: options[selectedIndex]
+    };
+
 
     // Disable all options
     for (let i = 0; i < 4; i++) {
@@ -572,6 +589,110 @@ function showResult() {
     el("result-missed").textContent =
         "Review these: " + [...new Set(missed)].join(", ");
 
+
+    showScreen("results");
+}
+
+
+/* ===================================
+   QUIZ REVIEW MODE
+=================================== */
+
+function openReview() {
+
+    if (!questions.length || userAnswers.length !== questions.length) {
+        return;
+    }
+
+    reviewIndex = 0;
+    showScreen("review");
+    renderReviewQuestion();
+}
+
+
+function renderReviewQuestion() {
+
+    const review = userAnswers[reviewIndex];
+
+    if (!review) return;
+
+    el("review-counter").textContent =
+        "Question " + (reviewIndex + 1) + " of " + userAnswers.length;
+
+    el("review-question").textContent = review.question;
+
+    const image = el("review-image");
+    const missing = el("review-image-missing");
+
+    missing.style.display = "none";
+    image.style.display = "block";
+    image.onerror = function () {
+        image.style.display = "none";
+        missing.style.display = "block";
+        missing.textContent = "Picture not found: " + review.image;
+    };
+    image.src = review.image;
+
+    const optionsBox = el("review-options");
+    optionsBox.replaceChildren();
+
+    review.options.forEach(option => {
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = option;
+        button.disabled = true;
+
+        if (option === review.answer) {
+            button.classList.add("review-correct");
+        }
+
+        if (option === review.selectedAnswer && option !== review.answer) {
+            button.classList.add("review-incorrect");
+        }
+
+        if (option === review.selectedAnswer) {
+            button.classList.add("review-selected");
+        }
+
+        optionsBox.appendChild(button);
+    });
+
+    const wasCorrect = review.selectedAnswer === review.answer;
+
+    el("review-verdict").textContent = wasCorrect
+        ? "You answered correctly"
+        : "Your answer: " + review.selectedAnswer + " — Correct answer: " + review.answer;
+
+    el("review-verdict").className =
+        wasCorrect ? "review-verdict correct" : "review-verdict incorrect";
+
+    el("review-explanation").textContent = review.explanation;
+
+    el("review-previous").disabled = reviewIndex === 0;
+    el("review-next").disabled = reviewIndex === userAnswers.length - 1;
+}
+
+
+function previousReviewQuestion() {
+
+    if (reviewIndex <= 0) return;
+
+    reviewIndex--;
+    renderReviewQuestion();
+}
+
+
+function nextReviewQuestion() {
+
+    if (reviewIndex >= userAnswers.length - 1) return;
+
+    reviewIndex++;
+    renderReviewQuestion();
+}
+
+
+function backToResults() {
 
     showScreen("results");
 }
