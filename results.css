@@ -216,3 +216,261 @@
     cursor: not-allowed;
     opacity: 0.5;
 }
+
+/* ===================================
+   DARK THEME
+=================================== */
+
+#theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 1000;
+    min-height: 42px;
+    padding: 10px 16px;
+    color: #315b91;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #d8e6fa;
+    border-radius: 24px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(35, 55, 85, 0.12);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(35, 55, 85, 0.17);
+}
+
+#theme-toggle:focus-visible {
+    outline: 3px solid #78a8ed;
+    outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+    #theme-toggle {
+        top: 10px;
+        right: 10px;
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+}
+
+body[data-theme="dark"] {
+    color: #e7edf7;
+    background:
+        radial-gradient(ellipse at 12% 12%, rgba(56, 105, 190, 0.16), transparent 34%),
+        radial-gradient(ellipse at 88% 86%, rgba(34, 150, 127, 0.12), transparent 32%),
+        #111827;
+}
+
+body[data-theme="dark"] .main-menu,
+body[data-theme="dark"] #learn-screen,
+body[data-theme="dark"] #quiz-screen,
+body[data-theme="dark"] #results-screen {
+    color: #e7edf7;
+    background: rgba(30, 41, 59, 0.97);
+    border-color: #35445a;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+body[data-theme="dark"] .main-menu h1,
+body[data-theme="dark"] #quiz-screen h1,
+body[data-theme="dark"] #results-screen h1,
+body[data-theme="dark"] #question,
+body[data-theme="dark"] .hardware-detail h2,
+body[data-theme="dark"] .hardware-card h3 {
+    color: #edf4ff;
+}
+
+body[data-theme="dark"] .main-menu p,
+body[data-theme="dark"] .main-menu h2,
+body[data-theme="dark"] #learn-screen > p,
+body[data-theme="dark"] .hardware-card p,
+body[data-theme="dark"] .hardware-detail p,
+body[data-theme="dark"] #result-message {
+    color: #aab8cc;
+}
+
+body[data-theme="dark"] #hardware-search {
+    color: #edf4ff;
+    background: #111c2d;
+    border-color: #465873;
+}
+
+body[data-theme="dark"] #hardware-search::placeholder {
+    color: #91a0b5;
+}
+
+body[data-theme="dark"] #hardware-filters button,
+body[data-theme="dark"] #category-filters button,
+body[data-theme="dark"] #learn-screen > button,
+body[data-theme="dark"] #hardware-grid > button:not(.hardware-card) {
+    color: #dce8f8;
+    background: #34445c;
+    border: 1px solid #4a5d78;
+}
+
+body[data-theme="dark"] #hardware-filters button:hover,
+body[data-theme="dark"] #category-filters button:hover,
+body[data-theme="dark"] #learn-screen > button:hover,
+body[data-theme="dark"] #hardware-grid > button:not(.hardware-card):hover {
+    background: #405675;
+}
+
+body[data-theme="dark"] #category-filters button.active {
+    color: #ffffff;
+    background: #2563a8;
+    border-color: #4388ed;
+}
+
+body[data-theme="dark"] .hardware-card {
+    color: #e7edf7;
+    background: #263449;
+    border-color: #40516a;
+}
+
+body[data-theme="dark"] .hardware-card:hover {
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.28);
+}
+
+body[data-theme="dark"] .hardware-card img,
+body[data-theme="dark"] .hardware-detail-image,
+body[data-theme="dark"] #hardware-image {
+    background: #f3f5f8;
+    border-color: #52627a;
+}
+
+body[data-theme="dark"] #question {
+    color: #edf4ff;
+    background: #263449;
+    border-color: #40516a;
+}
+
+body[data-theme="dark"] #question-number,
+body[data-theme="dark"] #score {
+    color: #bcd7ff;
+    background: #263c5b;
+    border-color: #405b7e;
+}
+
+body[data-theme="dark"] #level-title {
+    color: #d6e6ff;
+    background: linear-gradient(135deg, #2c4568, #244e4b);
+}
+
+body[data-theme="dark"] #level-title.easy {
+    color: #a8f0c5;
+    background: #174b37;
+}
+
+body[data-theme="dark"] #level-title.medium {
+    color: #ffda91;
+    background: #59421f;
+}
+
+body[data-theme="dark"] #level-title.hard {
+    color: #ffb3bd;
+    background: #5b2933;
+}
+
+body[data-theme="dark"] .progress-container {
+    background: #3b4b61;
+}
+
+body[data-theme="dark"] #options button {
+    color: #e5edf8;
+    background: #263449;
+    border-color: #465873;
+}
+
+body[data-theme="dark"] #options button:hover:not(:disabled) {
+    color: #ffffff;
+    background: #344b6b;
+    border-color: #78a8ed;
+}
+
+body[data-theme="dark"] #options button::before {
+    color: #c8dcfa;
+    background: #3b506d;
+}
+
+body[data-theme="dark"] #options button.correct {
+    color: #b9f4d0;
+    background: #174b37;
+    border-color: #2b9b68;
+}
+
+body[data-theme="dark"] #options button.correct::before {
+    color: #b9f4d0;
+    background: #216447;
+}
+
+body[data-theme="dark"] #options button.incorrect {
+    color: #ffc1c8;
+    background: #5b2933;
+    border-color: #d85b6b;
+}
+
+body[data-theme="dark"] #options button.incorrect::before {
+    color: #ffc1c8;
+    background: #713743;
+}
+
+body[data-theme="dark"] #feedback,
+body[data-theme="dark"] #result-missed {
+    color: #c5dcff;
+    background: #263c5b;
+    border-color: #405b7e;
+}
+
+body[data-theme="dark"] #hint-button {
+    color: #ffda91;
+    background: #59421f;
+    border-color: #80602d;
+}
+
+body[data-theme="dark"] #missing {
+    color: #ffc1c8;
+    background: #5b2933;
+    border-color: #d85b6b;
+}
+
+body[data-theme="dark"] #result-ring {
+    background: conic-gradient(#42c9a5 calc(var(--p) * 1%), #3b4b61 0);
+}
+
+body[data-theme="dark"] #result-percent {
+    color: #edf4ff;
+    background: #263449;
+}
+
+body[data-theme="dark"] #result-score {
+    color: #d6e2f2;
+}
+
+body[data-theme="dark"] .menu-button {
+    color: #c5dcff;
+    background: #263c5b;
+    border-color: #405b7e;
+}
+
+body[data-theme="dark"] #theme-toggle {
+    color: #f5d58d;
+    background: #263449;
+    border-color: #52627a;
+}
+
+body[data-theme="dark"] #theme-toggle:hover {
+    background: #34445c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #theme-toggle {
+        transition: none;
+    }
+}
