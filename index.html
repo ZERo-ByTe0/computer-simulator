@@ -8,22 +8,21 @@
 
     <title>Computer Simulator</title>
 
-    <link rel="stylesheet" href="style.css?v=3">
-    <link rel="stylesheet" href="results.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="results.css?v=4">
 </head>
 
 <body>
 
-    <!-- THEME TOGGLE -->
-    <button
-        id="theme-toggle"
-        type="button"
-        onclick="toggleTheme()"
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-    >
-        🌙 Dark Mode
-    </button>
+    <!-- THEME SELECTOR -->
+    <div id="theme-selector">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select" onchange="changeTheme(this.value)" aria-label="Choose colour theme">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="cyberpunk">⚡ Cyberpunk</option>
+        </select>
+    </div>
 
     <!-- MAIN MENU -->
     <div class="main-menu">
@@ -232,7 +231,7 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 
 </body>
 
