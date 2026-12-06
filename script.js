@@ -330,6 +330,7 @@ function getAchievementStats() {
         totalCorrectAnswers: 0,
         totalQuestionsAnswered: 0,
         recentQuizzes: [],
+        componentProgress: {},
         unlocked: []
     };
 
@@ -351,6 +352,9 @@ function getAchievementStats() {
                 : [],
             totalCorrectAnswers: Number(saved.totalCorrectAnswers) || 0,
             totalQuestionsAnswered: Number(saved.totalQuestionsAnswered) || 0,
+            componentProgress: saved.componentProgress && typeof saved.componentProgress === "object"
+                ? saved.componentProgress
+                : {},
             unlocked: Array.isArray(saved.unlocked)
                 ? saved.unlocked
                 : []
@@ -413,6 +417,27 @@ function recordQuizAchievementProgress() {
     saveAchievementStats(stats);
     return newlyUnlocked;
 }
+
+function recordComponentAnswer(imagePath, correct) {
+    const stats = getAchievementStats();
+    const componentId = imagePath.split("/").pop().replace(/\\.jpg$/i, "");
+
+    if (!componentId) return;
+
+    if (!stats.componentProgress[componentId]) {
+        stats.componentProgress[componentId] = {
+            attempts: 0,
+            correct: 0
+        };
+    }
+
+    const progress = stats.componentProgress[componentId];
+    progress.attempts++;
+    if (correct) progress.correct++;
+
+    saveAchievementStats(stats);
+}
+
 
 function openDashboard() {
     renderDashboard();
@@ -518,6 +543,131 @@ function renderDashboard() {
         result.append(scoreText, percent);
         row.append(details, result);
         history.appendChild(row);
+    });
+
+    renderHardwareMastery(stats);
+}
+
+
+function renderHardwareMastery(stats) {
+    const allHardware = getAllHardware();
+    const summary = el("hardware-mastery-summary");
+    const categoryContainer = el("hardware-category-progress");
+    const grid = el("hardware-mastery-grid");
+
+    summary.replaceChildren();
+    categoryContainer.replaceChildren();
+    grid.replaceChildren();
+
+    const masteredCount = allHardware.filter(item => {
+        const progress = stats.componentProgress[item.image];
+        return progress && progress.correct >= 3;
+    }).length;
+
+    const attemptedCount = allHardware.filter(item => {
+        const progress = stats.componentProgress[item.image];
+        return progress && progress.attempts > 0;
+    }).length;
+
+    [
+        [masteredCount + " / " + allHardware.length, "Components mastered"],
+        [attemptedCount, "Components practised"],
+        [allHardware.length - attemptedCount, "Not tried yet"]
+    ].forEach(([value, label]) => {
+        const card = document.createElement("div");
+        card.className = "hardware-mastery-stat";
+
+        const number = document.createElement("strong");
+        number.textContent = value;
+
+        const caption = document.createElement("span");
+        caption.textContent = label;
+
+        card.append(number, caption);
+        summary.appendChild(card);
+    });
+
+    const categories = [...new Set(allHardware.map(item => item.category))];
+
+    categories.forEach(category => {
+        const items = allHardware.filter(item => item.category === category);
+        const completed = items.filter(item => {
+            const progress = stats.componentProgress[item.image];
+            return progress && progress.correct >= 3;
+        }).length;
+
+        const row = document.createElement("div");
+        row.className = "hardware-category-row";
+
+        const heading = document.createElement("div");
+        heading.className = "hardware-category-heading";
+
+        const name = document.createElement("strong");
+        name.textContent = category;
+
+        const count = document.createElement("span");
+        count.textContent = completed + " / " + items.length + " mastered";
+
+        heading.append(name, count);
+
+        const track = document.createElement("div");
+        track.className = "hardware-category-track";
+
+        const bar = document.createElement("div");
+        bar.className = "hardware-category-bar";
+        bar.style.width = (completed / items.length * 100) + "%";
+
+        track.appendChild(bar);
+        row.append(heading, track);
+        categoryContainer.appendChild(row);
+    });
+
+    allHardware.forEach(item => {
+        const progress = stats.componentProgress[item.image] || {
+            attempts: 0,
+            correct: 0
+        };
+        const mastered = progress.correct >= 3;
+        const accuracy = progress.attempts
+            ? Math.round(progress.correct / progress.attempts * 100)
+            : 0;
+
+        const card = document.createElement("article");
+        card.className = "hardware-mastery-card" + (mastered ? " mastered" : "");
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "hardware-mastery-title";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const status = document.createElement("span");
+        status.className = "hardware-mastery-status" +
+            (mastered ? " mastered" : progress.attempts ? " practising" : "");
+        status.textContent = mastered
+            ? "MASTERED"
+            : progress.attempts
+                ? "PRACTISING"
+                : "NOT TRIED";
+
+        titleRow.append(name, status);
+
+        const details = document.createElement("p");
+        details.textContent = progress.attempts
+            ? progress.correct + " / 3 correct identifications · " +
+              accuracy + "% accuracy"
+            : item.difficulty + " level · " + item.category;
+
+        const track = document.createElement("div");
+        track.className = "hardware-mastery-track";
+
+        const bar = document.createElement("div");
+        bar.className = "hardware-mastery-bar";
+        bar.style.width = Math.min(progress.correct / 3 * 100, 100) + "%";
+
+        track.appendChild(bar);
+        card.append(titleRow, details, track);
+        grid.appendChild(card);
     });
 }
 
@@ -847,6 +997,9 @@ function checkAnswer(selectedIndex) {
     const q = questions[currentQuestion];
 
     const correct = options[selectedIndex] === q.answer;
+
+    // Track repeated identification attempts for this hardware component.
+    recordComponentAnswer(q.image, correct);
 
     // Keep the original answer and option order for the review screen.
     userAnswers[currentQuestion] = {
