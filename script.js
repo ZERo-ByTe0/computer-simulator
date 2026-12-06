@@ -1128,41 +1128,24 @@ const availableThemes = ["light", "dark", "cyberpunk"];
 function applyTheme(theme) {
 
     const selectedTheme = availableThemes.includes(theme) ? theme : "light";
-    const toggle = document.getElementById("theme-toggle");
+    const selector = document.getElementById("theme-select");
 
     document.body.dataset.theme = selectedTheme;
 
-    if (toggle) {
-
-        const nextThemeLabels = {
-            light: "🌙 Dark Mode",
-            dark: "⚡ Cyberpunk",
-            cyberpunk: "☀️ Light Mode"
-        };
-
-        const nextThemeNames = {
-            light: "dark mode",
-            dark: "cyberpunk theme",
-            cyberpunk: "light mode"
-        };
-
-        toggle.textContent = nextThemeLabels[selectedTheme];
-        toggle.setAttribute("aria-label", "Switch to " + nextThemeNames[selectedTheme]);
-        toggle.setAttribute("aria-pressed", String(selectedTheme !== "light"));
+    if (selector) {
+        selector.value = selectedTheme;
     }
 }
 
 
-function toggleTheme() {
+function changeTheme(theme) {
 
-    const currentTheme = document.body.dataset.theme || "light";
-    const currentIndex = availableThemes.indexOf(currentTheme);
-    const nextTheme = availableThemes[(currentIndex + 1) % availableThemes.length];
+    const selectedTheme = availableThemes.includes(theme) ? theme : "light";
 
-    applyTheme(nextTheme);
+    applyTheme(selectedTheme);
 
     try {
-        localStorage.setItem("computerSimulatorTheme", nextTheme);
+        localStorage.setItem("computerSimulatorTheme", selectedTheme);
     } catch (error) {
         console.warn("Theme preference could not be saved:", error);
     }
