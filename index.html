@@ -9,7 +9,7 @@
     <title>Computer Simulator</title>
 
     <link rel="stylesheet" href="style.css?v=4">
-    <link rel="stylesheet" href="results.css?v=5">
+    <link rel="stylesheet" href="results.css?v=6">
 </head>
 
 <body>
@@ -217,6 +217,10 @@
         <!-- RESULT BUTTONS -->
         <div class="result-buttons">
 
+            <button class="review-button" onclick="openReview()">
+                Review Answers
+            </button>
+
             <button class="play-again" onclick="playAgain()">
                 Play Again
             </button>
@@ -230,8 +234,38 @@
     </div>
 
 
+    <!-- QUIZ REVIEW SCREEN -->
+    <div id="review-screen" style="display: none;">
+
+        <h1>Quiz Review</h1>
+
+        <p id="review-counter">Question 1 of 10</p>
+
+        <h2 id="review-question"></h2>
+
+        <img id="review-image" src="" alt="Hardware component being reviewed">
+
+        <p id="review-image-missing" style="display: none;"></p>
+
+        <div id="review-options"></div>
+
+        <p id="review-verdict" class="review-verdict"></p>
+
+        <div id="review-explanation">
+        </div>
+
+        <div class="review-navigation">
+            <button id="review-previous" onclick="previousReviewQuestion()">Previous</button>
+            <button id="review-next" onclick="nextReviewQuestion()">Next</button>
+        </div>
+
+        <button id="review-back" onclick="backToResults()">Back to Results</button>
+
+    </div>
+
+
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 
 </body>
 
