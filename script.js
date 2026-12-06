@@ -327,6 +327,9 @@ function getAchievementStats() {
         levelsCompleted: [],
         highScoreQuizzes: 0,
         bestScore: 0,
+        totalCorrectAnswers: 0,
+        totalQuestionsAnswered: 0,
+        recentQuizzes: [],
         unlocked: []
     };
 
@@ -343,6 +346,11 @@ function getAchievementStats() {
             levelsCompleted: Array.isArray(saved.levelsCompleted)
                 ? saved.levelsCompleted
                 : [],
+            recentQuizzes: Array.isArray(saved.recentQuizzes)
+                ? saved.recentQuizzes
+                : [],
+            totalCorrectAnswers: Number(saved.totalCorrectAnswers) || 0,
+            totalQuestionsAnswered: Number(saved.totalQuestionsAnswered) || 0,
             unlocked: Array.isArray(saved.unlocked)
                 ? saved.unlocked
                 : []
@@ -369,6 +377,19 @@ function recordQuizAchievementProgress() {
     const percent = Math.round(score / questions.length * 100);
 
     stats.completedQuizzes++;
+    stats.totalCorrectAnswers += score;
+    stats.totalQuestionsAnswered += questions.length;
+
+    stats.recentQuizzes.unshift({
+        level: levelName,
+        score: score,
+        total: questions.length,
+        percent: percent,
+        completedAt: new Date().toISOString()
+    });
+
+    // Keep the dashboard history compact.
+    stats.recentQuizzes = stats.recentQuizzes.slice(0, 5);
 
     if (percent === 100) stats.perfectScores++;
     if (percent >= 80) stats.highScoreQuizzes++;
@@ -392,6 +413,114 @@ function recordQuizAchievementProgress() {
     saveAchievementStats(stats);
     return newlyUnlocked;
 }
+
+function openDashboard() {
+    renderDashboard();
+    showScreen("dashboard");
+}
+
+function renderDashboard() {
+    const stats = getAchievementStats();
+    const average = stats.totalQuestionsAnswered
+        ? Math.round(stats.totalCorrectAnswers / stats.totalQuestionsAnswered * 100)
+        : null;
+
+    const statItems = [
+        [stats.completedQuizzes, "Quizzes completed"],
+        [stats.bestScore + "%", "Best score"],
+        [average === null ? "—" : average + "%", "Average accuracy"],
+        [stats.totalCorrectAnswers, "Correct answers"]
+    ];
+
+    const statsContainer = el("dashboard-stats");
+    statsContainer.replaceChildren();
+
+    statItems.forEach(([value, label]) => {
+        const card = document.createElement("article");
+        card.className = "dashboard-stat-card";
+
+        const number = document.createElement("strong");
+        number.textContent = value;
+
+        const caption = document.createElement("span");
+        caption.textContent = label;
+
+        card.append(number, caption);
+        statsContainer.appendChild(card);
+    });
+
+    const levelsContainer = el("dashboard-levels");
+    levelsContainer.replaceChildren();
+
+    ["Easy", "Medium", "Hard"].forEach(level => {
+        const completed = stats.levelsCompleted.includes(level);
+        const row = document.createElement("div");
+        row.className = "dashboard-level-row";
+
+        const label = document.createElement("span");
+        label.className = "dashboard-level-name " + level.toLowerCase();
+        label.textContent = level;
+
+        const status = document.createElement("span");
+        status.className = "dashboard-level-status" + (completed ? " completed" : "");
+        status.textContent = completed ? "Completed ✓" : "Not completed";
+
+        const track = document.createElement("div");
+        track.className = "dashboard-level-track";
+
+        const bar = document.createElement("div");
+        bar.className = "dashboard-level-bar " + level.toLowerCase();
+        bar.style.width = completed ? "100%" : "0%";
+
+        track.appendChild(bar);
+        row.append(label, track, status);
+        levelsContainer.appendChild(row);
+    });
+
+    const history = el("dashboard-history");
+    history.replaceChildren();
+
+    if (!stats.recentQuizzes.length) {
+        const empty = document.createElement("p");
+        empty.className = "dashboard-empty";
+        empty.textContent = "Your completed quizzes will appear here.";
+        history.appendChild(empty);
+        return;
+    }
+
+    stats.recentQuizzes.forEach(quiz => {
+        const row = document.createElement("article");
+        row.className = "dashboard-history-row";
+
+        const details = document.createElement("div");
+        details.className = "dashboard-history-details";
+
+        const level = document.createElement("strong");
+        level.textContent = quiz.level + " Level";
+
+        const date = document.createElement("span");
+        const parsedDate = new Date(quiz.completedAt);
+        date.textContent = Number.isNaN(parsedDate.getTime())
+            ? "Previous quiz"
+            : parsedDate.toLocaleString();
+
+        details.append(level, date);
+
+        const result = document.createElement("div");
+        result.className = "dashboard-history-result";
+
+        const scoreText = document.createElement("strong");
+        scoreText.textContent = quiz.score + " / " + quiz.total;
+
+        const percent = document.createElement("span");
+        percent.textContent = quiz.percent + "%";
+
+        result.append(scoreText, percent);
+        row.append(details, result);
+        history.appendChild(row);
+    });
+}
+
 
 function renderAchievementUnlocks(newlyUnlocked) {
     const container = el("achievement-unlocks");
@@ -548,6 +677,9 @@ function showScreen(name) {
 
     el("achievements-screen").style.display =
         name === "achievements" ? "block" : "none";
+
+    el("dashboard-screen").style.display =
+        name === "dashboard" ? "block" : "none";
 }
 
 
