@@ -474,3 +474,303 @@ body[data-theme="dark"] #theme-toggle:hover {
         transition: none;
     }
 }
+
+
+/* ===================================
+   CYBERPUNK THEME
+=================================== */
+
+body[data-theme="cyberpunk"] {
+    color: #e8faff;
+    background:
+        radial-gradient(ellipse at 12% 10%, rgba(0, 238, 255, 0.16), transparent 32%),
+        radial-gradient(ellipse at 88% 82%, rgba(255, 42, 173, 0.17), transparent 34%),
+        linear-gradient(135deg, #070812, #101024 55%, #090b18);
+}
+
+body[data-theme="cyberpunk"] .main-menu,
+body[data-theme="cyberpunk"] #learn-screen,
+body[data-theme="cyberpunk"] #quiz-screen,
+body[data-theme="cyberpunk"] #results-screen {
+    color: #e8faff;
+    background: rgba(15, 17, 36, 0.97);
+    border: 1px solid rgba(0, 238, 255, 0.48);
+    box-shadow:
+        0 0 0 1px rgba(255, 42, 173, 0.12),
+        0 0 28px rgba(0, 238, 255, 0.12),
+        0 24px 70px rgba(0, 0, 0, 0.48);
+}
+
+body[data-theme="cyberpunk"] .main-menu h1 {
+    background: linear-gradient(100deg, #00f5ff, #b66bff 52%, #ff4db8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+body[data-theme="cyberpunk"] .main-menu p,
+body[data-theme="cyberpunk"] .main-menu h2,
+body[data-theme="cyberpunk"] #learn-screen > p,
+body[data-theme="cyberpunk"] #quiz-screen h1,
+body[data-theme="cyberpunk"] #results-screen h1,
+body[data-theme="cyberpunk"] .hardware-card p,
+body[data-theme="cyberpunk"] .hardware-detail p,
+body[data-theme="cyberpunk"] #result-message {
+    color: #a9b8d4;
+}
+
+body[data-theme="cyberpunk"] .main-menu::before {
+    color: #00f5ff;
+    background: rgba(0, 245, 255, 0.08);
+    border-color: rgba(0, 245, 255, 0.35);
+}
+
+body[data-theme="cyberpunk"] .difficulty-buttons button {
+    color: #f2f8ff;
+    background: #1a1d39;
+    border: 1px solid #49517c;
+    box-shadow: 0 0 14px rgba(0, 238, 255, 0.08);
+}
+
+body[data-theme="cyberpunk"] .difficulty-buttons .easy {
+    border-color: #27d9ae;
+}
+
+body[data-theme="cyberpunk"] .difficulty-buttons .medium {
+    border-color: #e8b84d;
+}
+
+body[data-theme="cyberpunk"] .difficulty-buttons .hard {
+    border-color: #ff4d91;
+}
+
+body[data-theme="cyberpunk"] .difficulty-buttons button:hover {
+    background: #25294b;
+    box-shadow: 0 0 20px rgba(0, 238, 255, 0.2);
+}
+
+body[data-theme="cyberpunk"] #learn-button,
+body[data-theme="cyberpunk"] #learn-screen > button {
+    color: #00f5ff;
+    background: #171a34;
+    border: 1px solid rgba(0, 245, 255, 0.55);
+    box-shadow: 0 0 14px rgba(0, 245, 255, 0.08);
+}
+
+body[data-theme="cyberpunk"] #learn-button:hover,
+body[data-theme="cyberpunk"] #learn-screen > button:hover {
+    color: #ffffff;
+    background: #22264a;
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+}
+
+body[data-theme="cyberpunk"] #hardware-search {
+    color: #f0fbff;
+    background: #0c1022;
+    border: 1px solid #3d5275;
+}
+
+body[data-theme="cyberpunk"] #hardware-search::placeholder {
+    color: #8293b5;
+}
+
+body[data-theme="cyberpunk"] #hardware-filters button,
+body[data-theme="cyberpunk"] #category-filters button {
+    color: #c6d7f2;
+    background: #191d38;
+    border: 1px solid #39466d;
+}
+
+body[data-theme="cyberpunk"] #hardware-filters button:hover,
+body[data-theme="cyberpunk"] #category-filters button:hover {
+    color: #ffffff;
+    background: #262b50;
+    border-color: #00ddec;
+}
+
+body[data-theme="cyberpunk"] #category-filters button.active {
+    color: #06121c;
+    background: #00e5f5;
+    border-color: #72f7ff;
+    box-shadow: 0 0 15px rgba(0, 229, 245, 0.28);
+}
+
+body[data-theme="cyberpunk"] .hardware-card {
+    color: #edfaff;
+    background: #171a32;
+    border: 1px solid #39466d;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme="cyberpunk"] .hardware-card:hover {
+    border-color: #00e5f5;
+    box-shadow: 0 0 18px rgba(0, 229, 245, 0.17);
+}
+
+body[data-theme="cyberpunk"] .hardware-card h3,
+body[data-theme="cyberpunk"] .hardware-detail h2 {
+    color: #f3fbff;
+}
+
+body[data-theme="cyberpunk"] .hardware-card img,
+body[data-theme="cyberpunk"] .hardware-detail-image,
+body[data-theme="cyberpunk"] #hardware-image {
+    background: #f2f4f8;
+    border: 1px solid #4b638d;
+}
+
+body[data-theme="cyberpunk"] #quiz-screen h1,
+body[data-theme="cyberpunk"] #results-screen h1 {
+    color: #eafaff;
+}
+
+body[data-theme="cyberpunk"] #level-title {
+    color: #00f5ff;
+    background: #1a2140;
+    border: 1px solid #3e6687;
+}
+
+body[data-theme="cyberpunk"] #level-title.easy {
+    color: #63f5c2;
+    background: #123b3a;
+}
+
+body[data-theme="cyberpunk"] #level-title.medium {
+    color: #ffd978;
+    background: #49391d;
+}
+
+body[data-theme="cyberpunk"] #level-title.hard {
+    color: #ff83b5;
+    background: #4b1f3c;
+}
+
+body[data-theme="cyberpunk"] #question {
+    color: #f2fbff;
+    background: #171c37;
+    border: 1px solid #3e527c;
+}
+
+body[data-theme="cyberpunk"] #question-number,
+body[data-theme="cyberpunk"] #score {
+    color: #00eaf5;
+    background: #171e3b;
+    border: 1px solid #3b567b;
+}
+
+body[data-theme="cyberpunk"] .progress-container {
+    background: #303653;
+}
+
+body[data-theme="cyberpunk"] #options button {
+    color: #eaf7ff;
+    background: #171c37;
+    border: 1px solid #3d4c72;
+}
+
+body[data-theme="cyberpunk"] #options button:hover:not(:disabled) {
+    color: #ffffff;
+    background: #24294b;
+    border-color: #00e5f5;
+    box-shadow: 0 0 14px rgba(0, 229, 245, 0.12);
+}
+
+body[data-theme="cyberpunk"] #options button::before {
+    color: #00eaf5;
+    background: #222b4b;
+}
+
+body[data-theme="cyberpunk"] #options button.correct {
+    color: #8fffd1;
+    background: #123b35;
+    border-color: #31e6a5;
+}
+
+body[data-theme="cyberpunk"] #options button.correct::before {
+    color: #8fffd1;
+    background: #1b5948;
+}
+
+body[data-theme="cyberpunk"] #options button.incorrect {
+    color: #ff9cbd;
+    background: #481f38;
+    border-color: #ff4d91;
+}
+
+body[data-theme="cyberpunk"] #options button.incorrect::before {
+    color: #ff9cbd;
+    background: #632344;
+}
+
+body[data-theme="cyberpunk"] #feedback,
+body[data-theme="cyberpunk"] #result-missed {
+    color: #bfefff;
+    background: #172443;
+    border: 1px solid #3b6b8c;
+}
+
+body[data-theme="cyberpunk"] #hint-button {
+    color: #ffdf8a;
+    background: #3e321c;
+    border: 1px solid #92713a;
+}
+
+body[data-theme="cyberpunk"] #missing {
+    color: #ff9cbd;
+    background: #481f38;
+    border-color: #ff4d91;
+}
+
+body[data-theme="cyberpunk"] #result-ring {
+    background: conic-gradient(#00f5d4 calc(var(--p) * 1%), #303653 0);
+}
+
+body[data-theme="cyberpunk"] #result-percent {
+    color: #f1fcff;
+    background: #171a32;
+    border: 1px solid #3e6687;
+}
+
+body[data-theme="cyberpunk"] #result-score {
+    color: #e0efff;
+}
+
+body[data-theme="cyberpunk"] .play-again {
+    color: #06121c;
+    background: linear-gradient(110deg, #00e5f5, #b66bff);
+    box-shadow: 0 0 18px rgba(0, 229, 245, 0.18);
+}
+
+body[data-theme="cyberpunk"] .menu-button {
+    color: #00eaf5;
+    background: #171e3b;
+    border: 1px solid #3b6687;
+}
+
+body[data-theme="cyberpunk"] #theme-toggle {
+    color: #00f5ff;
+    background: rgba(17, 20, 42, 0.96);
+    border: 1px solid #00cbd8;
+    box-shadow: 0 0 16px rgba(0, 229, 245, 0.18);
+}
+
+body[data-theme="cyberpunk"] #theme-toggle:hover {
+    color: #ffffff;
+    background: #24294b;
+    box-shadow: 0 0 22px rgba(0, 229, 245, 0.3);
+}
+
+body[data-theme="cyberpunk"] button:focus-visible,
+body[data-theme="cyberpunk"] input:focus-visible {
+    outline: 2px solid #ff4db8;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-theme="cyberpunk"] * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
