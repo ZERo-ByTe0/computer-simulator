@@ -1117,3 +1117,61 @@ allHardware.forEach(item => {
     }
 
 });
+
+
+/* ===================================
+   LIGHT / DARK THEME
+=================================== */
+
+function applyTheme(theme) {
+
+    const selectedTheme = theme === "dark" ? "dark" : "light";
+    const toggle = document.getElementById("theme-toggle");
+
+    document.body.dataset.theme = selectedTheme;
+
+    if (toggle) {
+
+        const isDark = selectedTheme === "dark";
+
+        toggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+        toggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        toggle.setAttribute("aria-pressed", String(isDark));
+    }
+}
+
+
+function toggleTheme() {
+
+    const nextTheme =
+        document.body.dataset.theme === "dark" ? "light" : "dark";
+
+    applyTheme(nextTheme);
+
+    try {
+        localStorage.setItem("computerSimulatorTheme", nextTheme);
+    } catch (error) {
+        console.warn("Theme preference could not be saved:", error);
+    }
+}
+
+
+// Light mode is the default for first-time visitors.
+// A previously selected theme is restored when the game is reopened.
+(function initializeTheme() {
+
+    let savedTheme = "light";
+
+    try {
+        savedTheme = localStorage.getItem("computerSimulatorTheme") || "light";
+    } catch (error) {
+        console.warn("Saved theme could not be read:", error);
+    }
+
+    applyTheme(savedTheme);
+})();
