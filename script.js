@@ -434,16 +434,29 @@ function openAchievements() {
 function renderAchievements() {
     const stats = getAchievementStats();
     const grid = el("achievement-grid");
+    const statsContainer = el("achievement-stats");
     const total = achievementDefinitions.length;
     const unlockedCount = stats.unlocked.length;
 
-    el("achievement-stats").innerHTML =
-        '<div class="achievement-stat"><strong>' + stats.completedQuizzes +
-        '</strong><span>Quizzes completed</span></div>' +
-        '<div class="achievement-stat"><strong>' + stats.bestScore +
-        '%</strong><span>Best score</span></div>' +
-        '<div class="achievement-stat"><strong>' + unlockedCount + ' / ' + total +
-        '</strong><span>Badges unlocked</span></div>';
+    statsContainer.replaceChildren();
+
+    [
+        [stats.completedQuizzes, "Quizzes completed"],
+        [stats.bestScore + "%", "Best score"],
+        [unlockedCount + " / " + total, "Badges unlocked"]
+    ].forEach(([value, label]) => {
+        const card = document.createElement("div");
+        card.className = "achievement-stat";
+
+        const number = document.createElement("strong");
+        number.textContent = value;
+
+        const caption = document.createElement("span");
+        caption.textContent = label;
+
+        card.append(number, caption);
+        statsContainer.appendChild(card);
+    });
 
     grid.replaceChildren();
 
