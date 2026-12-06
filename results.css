@@ -2343,3 +2343,246 @@ body[data-theme="cyberpunk"] #dashboard-back {
         transition: none;
     }
 }
+
+
+/* ===================================
+   HARDWARE KNOWLEDGE MASTERY
+=================================== */
+
+.hardware-mastery-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0 24px;
+}
+
+.hardware-mastery-stat {
+    display: grid;
+    gap: 5px;
+    padding: 14px 9px;
+    text-align: center;
+    background: #edf4ff;
+    border: 1px solid #d8e6fa;
+    border-radius: 14px;
+}
+
+.hardware-mastery-stat strong {
+    color: #285b9a;
+    font-size: clamp(1.25rem, 3.5vw, 1.7rem);
+    font-weight: 900;
+}
+
+.hardware-mastery-stat span {
+    color: #718098;
+    font-size: 0.74rem;
+    font-weight: 750;
+}
+
+.hardware-category-progress {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin: 18px 0 24px;
+}
+
+.hardware-category-row {
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #e2eaf4;
+    border-radius: 13px;
+}
+
+.hardware-category-heading,
+.hardware-mastery-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.hardware-category-heading strong {
+    color: #30445f;
+    font-size: 0.83rem;
+}
+
+.hardware-category-heading span {
+    color: #7b899e;
+    font-size: 0.72rem;
+    white-space: nowrap;
+}
+
+.hardware-category-track,
+.hardware-mastery-track {
+    height: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: #e5ebf3;
+    border-radius: 99px;
+}
+
+.hardware-category-bar,
+.hardware-mastery-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #4b8bea, #35b98e);
+    border-radius: inherit;
+    transition: width 0.35s ease;
+}
+
+.hardware-mastery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hardware-mastery-card {
+    min-width: 0;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #e2eaf4;
+    border-radius: 13px;
+}
+
+.hardware-mastery-card.mastered {
+    background: #f0fbf5;
+    border-color: #b8e4cc;
+}
+
+.hardware-mastery-title strong {
+    color: #30445f;
+    font-size: 0.88rem;
+    line-height: 1.3;
+}
+
+.hardware-mastery-status {
+    flex: 0 0 auto;
+    color: #8492a6;
+    font-size: 0.59rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+}
+
+.hardware-mastery-status.practising {
+    color: #b7791f;
+}
+
+.hardware-mastery-status.mastered {
+    color: #16834a;
+}
+
+.hardware-mastery-card p {
+    margin: 8px 0 0;
+    color: #7b899e;
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.hardware-mastery-card .hardware-mastery-track {
+    margin-top: 10px;
+}
+
+body[data-theme="dark"] .hardware-mastery-stat,
+body[data-theme="dark"] .hardware-category-row,
+body[data-theme="dark"] .hardware-mastery-card {
+    background: #263449;
+    border-color: #40516a;
+}
+
+body[data-theme="dark"] .hardware-mastery-card.mastered {
+    background: #183b32;
+    border-color: #2b7957;
+}
+
+body[data-theme="dark"] .hardware-mastery-stat strong {
+    color: #9bc5ff;
+}
+
+body[data-theme="dark"] .hardware-mastery-stat span,
+body[data-theme="dark"] .hardware-category-heading span,
+body[data-theme="dark"] .hardware-mastery-card p {
+    color: #aabbd1;
+}
+
+body[data-theme="dark"] .hardware-category-heading strong,
+body[data-theme="dark"] .hardware-mastery-title strong {
+    color: #edf4ff;
+}
+
+body[data-theme="dark"] .hardware-mastery-status.mastered {
+    color: #7ee0a9;
+}
+
+body[data-theme="dark"] .hardware-category-track,
+body[data-theme="dark"] .hardware-mastery-track {
+    background: #3a4960;
+}
+
+body[data-theme="cyberpunk"] .hardware-mastery-stat,
+body[data-theme="cyberpunk"] .hardware-category-row,
+body[data-theme="cyberpunk"] .hardware-mastery-card {
+    background: #171e3b;
+    border-color: #3b567b;
+}
+
+body[data-theme="cyberpunk"] .hardware-mastery-card.mastered {
+    background: #123b35;
+    border-color: #31e6a5;
+}
+
+body[data-theme="cyberpunk"] .hardware-mastery-stat strong {
+    color: #00eaf5;
+}
+
+body[data-theme="cyberpunk"] .hardware-mastery-stat span,
+body[data-theme="cyberpunk"] .hardware-category-heading span,
+body[data-theme="cyberpunk"] .hardware-mastery-card p {
+    color: #a8bad8;
+}
+
+body[data-theme="cyberpunk"] .hardware-category-heading strong,
+body[data-theme="cyberpunk"] .hardware-mastery-title strong {
+    color: #f2fbff;
+}
+
+body[data-theme="cyberpunk"] .hardware-mastery-status.mastered {
+    color: #31e6a5;
+}
+
+body[data-theme="cyberpunk"] .hardware-category-track,
+body[data-theme="cyberpunk"] .hardware-mastery-track {
+    background: #303b5e;
+}
+
+body[data-theme="cyberpunk"] .hardware-category-bar,
+body[data-theme="cyberpunk"] .hardware-mastery-bar {
+    background: linear-gradient(90deg, #00eaf5, #b66bff, #ff4db8);
+}
+
+@media (max-width: 680px) {
+    .hardware-mastery-summary {
+        gap: 7px;
+    }
+
+    .hardware-mastery-stat {
+        padding: 12px 5px;
+    }
+
+    .hardware-mastery-stat span {
+        font-size: 0.66rem;
+    }
+
+    .hardware-category-progress,
+    .hardware-mastery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hardware-mastery-title {
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hardware-category-bar,
+    .hardware-mastery-bar {
+        transition: none;
+    }
+}
