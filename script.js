@@ -1120,36 +1120,44 @@ allHardware.forEach(item => {
 
 
 /* ===================================
-   LIGHT / DARK THEME
+   LIGHT / DARK / CYBERPUNK THEMES
 =================================== */
+
+const availableThemes = ["light", "dark", "cyberpunk"];
 
 function applyTheme(theme) {
 
-    const selectedTheme = theme === "dark" ? "dark" : "light";
+    const selectedTheme = availableThemes.includes(theme) ? theme : "light";
     const toggle = document.getElementById("theme-toggle");
 
     document.body.dataset.theme = selectedTheme;
 
     if (toggle) {
 
-        const isDark = selectedTheme === "dark";
+        const nextThemeLabels = {
+            light: "🌙 Dark Mode",
+            dark: "⚡ Cyberpunk",
+            cyberpunk: "☀️ Light Mode"
+        };
 
-        toggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+        const nextThemeNames = {
+            light: "dark mode",
+            dark: "cyberpunk theme",
+            cyberpunk: "light mode"
+        };
 
-        toggle.setAttribute(
-            "aria-label",
-            isDark ? "Switch to light mode" : "Switch to dark mode"
-        );
-
-        toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.textContent = nextThemeLabels[selectedTheme];
+        toggle.setAttribute("aria-label", "Switch to " + nextThemeNames[selectedTheme]);
+        toggle.setAttribute("aria-pressed", String(selectedTheme !== "light"));
     }
 }
 
 
 function toggleTheme() {
 
-    const nextTheme =
-        document.body.dataset.theme === "dark" ? "light" : "dark";
+    const currentTheme = document.body.dataset.theme || "light";
+    const currentIndex = availableThemes.indexOf(currentTheme);
+    const nextTheme = availableThemes[(currentIndex + 1) % availableThemes.length];
 
     applyTheme(nextTheme);
 
