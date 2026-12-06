@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Computer Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="results.css">
+</head>
+
+<body>
+
+    <!-- MAIN MENU -->
+    <div class="main-menu">
+
+        <h1>COMPUTER SIMULATOR</h1>
+
+        <p>Test your knowledge of computer hardware!</p>
+
+        <h2>Select Difficulty</h2>
+
+        <div class="difficulty-buttons">
+            <button class="easy" onclick="startGame('Easy')">Easy</button>
+            <button class="medium" onclick="startGame('Medium')">Medium</button>
+            <button class="hard" onclick="startGame('Hard')">Hard</button>
+        </div>
+
+        <div class="learn-button-container">
+            <button id="learn-button" onclick="openLearnHardware()">
+                Learn Hardware
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- LEARN HARDWARE SCREEN -->
+    <div id="learn-screen" style="display: none;">
+
+        <h1>Learn Hardware</h1>
+
+        <p>Explore computer components and learn what they do.</p>
+
+        <!-- SEARCH -->
+        <input
+            type="text"
+            id="hardware-search"
+            placeholder="Search hardware..."
+        >
+
+        <!-- DIFFICULTY FILTERS -->
+        <div id="hardware-filters">
+
+            <button onclick="filterHardware('All')">All</button>
+
+            <button onclick="filterHardware('Easy')">Easy</button>
+
+            <button onclick="filterHardware('Medium')">Medium</button>
+
+            <button onclick="filterHardware('Hard')">Hard</button>
+
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+        <div id="category-filters">
+
+            <button onclick="filterCategory('All')">
+                All Categories
+            </button>
+
+            <button onclick="filterCategory('Processing')">
+                Processing
+            </button>
+
+            <button onclick="filterCategory('Memory & Storage')">
+                Memory & Storage
+            </button>
+
+            <button onclick="filterCategory('Input')">
+                Input Devices
+            </button>
+
+            <button onclick="filterCategory('Output')">
+                Output Devices
+            </button>
+
+            <button onclick="filterCategory('Motherboard')">
+                Motherboard
+            </button>
+
+            <button onclick="filterCategory('Cooling & Power')">
+                Cooling & Power
+            </button>
+
+        </div>
+
+
+        <!-- HARDWARE CARDS -->
+        <div id="hardware-grid"></div>
+
+
+        <!-- MAIN MENU BUTTON -->
+        <button onclick="goMenu()">Main Menu</button>
+
+    </div>
+
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" style="display: none;">
+
+        <h1>Computer Simulator</h1>
+
+        <h2 id="level-title">Easy Level</h2>
+
+        <div class="game-info">
+
+            <p id="question-number">Question 1</p>
+
+            <p id="score">Score: 0</p>
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-container">
+
+            <div id="progress-bar"></div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+        <h3 id="question">
+            Identify this computer component:
+        </h3>
+
+
+        <!-- HARDWARE IMAGE -->
+        <img
+            id="hardware-image"
+            src=""
+            alt="Computer hardware"
+        >
+
+        <p id="missing" style="display: none;"></p>
+
+
+        <!-- HINT -->
+        <button id="hint-button" onclick="useHint()">
+            Hint (3 left)
+        </button>
+
+
+        <!-- ANSWER OPTIONS -->
+        <div id="options">
+
+            <button onclick="checkAnswer(0)" id="option0"></button>
+
+            <button onclick="checkAnswer(1)" id="option1"></button>
+
+            <button onclick="checkAnswer(2)" id="option2"></button>
+
+            <button onclick="checkAnswer(3)" id="option3"></button>
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+        <p id="feedback"></p>
+
+
+        <!-- NEXT QUESTION -->
+        <button
+            id="next-button"
+            onclick="nextQuestion()"
+            style="display: none;"
+        >
+            Next Question
+        </button>
+
+    </div>
+
+
+    <!-- RESULTS SCREEN -->
+    <div id="results-screen" style="display: none;">
+
+        <h1>Identification Completed!</h1>
+
+        <div id="result-ring">
+
+            <strong id="result-percent"></strong>
+
+        </div>
+
+        <h2 id="result-score"></h2>
+
+        <p id="result-message"></p>
+
+        <p id="result-missed"></p>
+
+
+        <!-- RESULT BUTTONS -->
+        <div class="result-buttons">
+
+            <button class="play-again" onclick="playAgain()">
+                Play Again
+            </button>
+
+            <button class="menu-button" onclick="goMenu()">
+                Main Menu
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

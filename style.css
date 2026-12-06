@@ -1,0 +1,787 @@
+
+/* ===================================
+   GLOBAL DESIGN
+=================================== */
+
+:root {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    color: #17243b;
+    background: #f4f7fc;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 12% 12%, rgba(116, 164, 255, 0.15), transparent 34%),
+        radial-gradient(ellipse at 88% 86%, rgba(89, 213, 183, 0.14), transparent 32%),
+        #f4f7fc;
+}
+
+
+/* ===================================
+   MAIN MENU
+=================================== */
+
+.main-menu {
+    width: min(100%, 720px);
+    padding: clamp(36px, 8vw, 72px);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #e8edf5;
+    border-radius: 28px;
+    box-shadow:
+        0 24px 70px rgba(34, 55, 91, 0.1),
+        0 4px 12px rgba(34, 55, 91, 0.04);
+}
+
+.main-menu h1 {
+    margin: 0;
+    color: #172b4d;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+}
+
+.main-menu p {
+    margin: 18px 0 44px;
+    color: #68778f;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    line-height: 1.6;
+}
+
+.main-menu h2 {
+    margin: 0 0 18px;
+    color: #34445e;
+    font-size: 0.9rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+
+/* ===================================
+   DIFFICULTY BUTTONS
+=================================== */
+
+.difficulty-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.difficulty-buttons button {
+    min-height: 62px;
+    padding: 14px 20px;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.difficulty-buttons button:hover {
+    transform: translateY(-3px);
+}
+
+.difficulty-buttons button:active {
+    transform: translateY(-1px);
+}
+
+.difficulty-buttons button:focus-visible {
+    outline: 3px solid #263f6b;
+    outline-offset: 4px;
+}
+
+.difficulty-buttons .easy {
+    color: #16704f;
+    background: #e7f8ef;
+    border-color: #c9eed9;
+    box-shadow: 0 5px 14px rgba(28, 132, 87, 0.08);
+}
+
+.difficulty-buttons .easy:hover {
+    background: #d9f3e5;
+    box-shadow: 0 10px 22px rgba(28, 132, 87, 0.15);
+}
+
+.difficulty-buttons .medium {
+    color: #93600a;
+    background: #fff4dc;
+    border-color: #f4e3b9;
+    box-shadow: 0 5px 14px rgba(180, 125, 19, 0.08);
+}
+
+.difficulty-buttons .medium:hover {
+    background: #ffedc5;
+    box-shadow: 0 10px 22px rgba(180, 125, 19, 0.15);
+}
+
+.difficulty-buttons .hard {
+    color: #a23d4c;
+    background: #ffeaed;
+    border-color: #f5d2d8;
+    box-shadow: 0 5px 14px rgba(183, 66, 83, 0.08);
+}
+
+.difficulty-buttons .hard:hover {
+    background: #ffdde2;
+    box-shadow: 0 10px 22px rgba(183, 66, 83, 0.15);
+}
+
+
+/* ===================================
+   PROGRESS BAR
+=================================== */
+
+.progress-container {
+    width: 100%;
+    height: 10px;
+    margin: 15px 0 22px;
+    background: #e0e7f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4388ed, #42c9a5);
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(67, 136, 237, 0.35);
+    transition: width 0.5s ease;
+}
+
+/* ===================================
+   ANSWER FEEDBACK ANIMATIONS
+=================================== */
+
+/* Correct answer */
+
+#options button.correct {
+    background: #d9f8e5;
+    border: 2px solid #22a06b;
+    color: #12643f;
+    animation: correctPop 0.35s ease;
+}
+
+/* Incorrect answer */
+
+#options button.incorrect {
+    background: #ffe1e3;
+    border: 2px solid #e04455;
+    color: #a51f30;
+    animation: wrongShake 0.4s ease;
+}
+
+/* Disabled answer buttons */
+
+#options button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+/* Correct animation */
+
+@keyframes correctPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Incorrect animation */
+
+@keyframes wrongShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-3px);
+    }
+}
+
+/* Feedback text animation */
+
+#feedback {
+    animation: feedbackAppear 0.35s ease;
+}
+
+@keyframes feedbackAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===================================
+   MOBILE RESPONSIVENESS
+=================================== */
+
+@media (max-width: 520px) {
+    body {
+        padding: 16px;
+    }
+
+    .main-menu {
+        padding: 38px 24px;
+        border-radius: 22px;
+    }
+
+    .main-menu p {
+        margin-bottom: 34px;
+    }
+
+    .difficulty-buttons {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .difficulty-buttons button {
+        min-height: 56px;
+    }
+}
+
+
+/* ===================================
+   REDUCED MOTION ACCESSIBILITY
+=================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+/* QUESTION TRANSITION */
+
+.question-transition {
+    animation: questionFadeIn 0.45s ease;
+}
+
+@keyframes questionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* HARDWARE IMAGE ANIMATION */
+
+#hardware-image {
+    animation: imageFadeIn 0.6s ease;
+}
+
+@keyframes imageFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ATTRACTIVE ANSWER BUBBLES */
+
+#options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: min(100%, 680px);
+    margin: 24px auto;
+}
+
+#options button {
+    min-height: 62px;
+    padding: 14px 20px;
+    border: 2px solid #dce6f2;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #263b59;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(35, 65, 105, 0.07);
+    transition: all 0.22s ease;
+}
+
+#options button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: #7da9e8;
+    background: #edf4ff;
+    box-shadow: 0 10px 22px rgba(48, 105, 180, 0.13);
+}
+
+#options button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+#options button:focus-visible {
+    outline: 3px solid #6c9ee8;
+    outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+    #options {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+}
+
+/* NUMBERED ANSWER BUBBLES */
+
+#options button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    text-align: left;
+}
+
+#options button::before {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eaf1fb;
+    color: #365b91;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+#options button:nth-child(1)::before {
+    content: "1";
+}
+
+#options button:nth-child(2)::before {
+    content: "2";
+}
+
+#options button:nth-child(3)::before {
+    content: "3";
+}
+
+#options button:nth-child(4)::before {
+    content: "4";
+}
+
+/* Match number circles to answer feedback */
+
+#options button.correct::before {
+    background: #c8f1d8;
+    color: #16704f;
+}
+
+#options button.incorrect::before {
+    background: #ffd5da;
+    color: #a23d4c;
+}
+
+/* HARDWARE IMAGE CARD */
+
+#hardware-image {
+    display: block;
+    width: min(100%, 420px);
+    height: 300px;
+    object-fit: contain;
+    margin: 22px auto;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e3eaf3;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(35, 55, 85, 0.10);
+}
+
+@media (max-width: 520px) {
+    #hardware-image {
+        height: 240px;
+    }
+}
+
+/* QUESTION HEADING */
+
+#question {
+    max-width: 700px;
+    margin: 28px auto 20px;
+    padding: 18px 24px;
+    color: #172b4d;
+    background: #ffffff;
+    border: 1px solid #e3eaf3;
+    border-radius: 18px;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 5px 16px rgba(35, 55, 85, 0.06);
+}
+#question-number,
+#score {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 12px 8px;
+    background: #edf4ff;
+    color: #315b91;
+    border: 1px solid #d8e6fa;
+    border-radius: 30px;
+    font-weight: 750;
+    font-size: 0.95rem;
+}
+#level-title {
+    display: inline-block;
+    padding: 9px 22px;
+    margin: 12px auto;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #e5efff, #e3f8f1);
+    color: #315b91;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+#next-button {
+    display: block;
+    margin: 22px auto;
+    padding: 13px 32px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #4388ed, #36b99c);
+    color: white;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(67, 136, 237, 0.22);
+    transition: all 0.25s ease;
+}
+
+#next-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(67, 136, 237, 0.3);
+}
+
+#next-button:active {
+    transform: scale(0.96);
+}
+#feedback {
+    max-width: 700px;
+    margin: 18px auto;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #edf4ff;
+    color: #315b91;
+    border: 1px solid #d8e6fa;
+    font-weight: 650;
+    line-height: 1.6;
+    text-align: center;
+    box-shadow: 0 5px 14px rgba(35, 55, 85, 0.06);
+}
+#hardware-image {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#hardware-image:hover {
+    transform: scale(1.03);
+    box-shadow: 0 14px 32px rgba(35, 55, 85, 0.16);
+}
+.game-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+/* Difficulty colors */
+#level-title.easy {
+    background: #d9f7e5;
+    color: #16834a;
+}
+
+#level-title.medium {
+    background: #fff0d6;
+    color: #c87512;
+}
+
+#level-title.hard {
+    background: #ffe0e0;
+    color: #a51616;
+}
+
+/* ===================================
+   LEARN HARDWARE SECTION
+=================================== */
+
+#learn-screen {
+    width: min(100%, 900px);
+    margin: 30px auto;
+    padding: clamp(24px, 5vw, 48px);
+    text-align: center;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+#learn-screen h1 {
+    margin-bottom: 10px;
+}
+
+#hardware-search {
+    width: min(100%, 450px);
+    padding: 13px 16px;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#hardware-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 25px;
+}
+
+#hardware-filters button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #e9edf3;
+    color: #222;
+    font-weight: 600;
+}
+
+#hardware-filters button:hover {
+    background: #d5deeb;
+}
+
+#hardware-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.hardware-card {
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: inherit;
+}
+
+.hardware-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+.hardware-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.hardware-card h3 {
+    margin: 8px 0;
+}
+
+.hardware-card p {
+    margin: 5px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.hardware-detail-image {
+    display: block;
+    width: min(100%, 400px);
+    height: 260px;
+    object-fit: contain;
+    margin: 20px auto;
+}
+
+#learn-screen > button,
+#hardware-grid > button:not(.hardware-card) {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e9edf3;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#learn-button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#learn-button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    #hardware-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hardware-card img {
+        height: 100px;
+    }
+
+    .hardware-detail-image {
+        height: 200px;
+    }
+}
+
+/* LEARN HARDWARE DETAIL LAYOUT */
+
+.hardware-detail {
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+.hardware-detail h2 {
+    margin: 20px 0 8px;
+}
+
+.hardware-detail-image {
+    width: min(100%, 400px);
+    height: 260px;
+    object-fit: contain;
+    margin: 20px auto;
+    display: block;
+}
+
+.hardware-detail > p:last-child {
+    max-width: 500px;
+    margin: 12px auto;
+    line-height: 1.7;
+}
+
+.hardware-detail > button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e9edf3;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ===================================
+   LEARN HARDWARE CATEGORY BUTTONS
+=================================== */
+
+#category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto 25px;
+}
+
+#category-filters button {
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    background: #252b38;
+    color: #e5e7eb;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#category-filters button:hover {
+    background: #343e50;
+    border-color: #60a5fa;
+    transform: translateY(-2px);
+}
+
+#category-filters button.active {
+    background: #2563eb;
+    color: white;
+    border-color: #3b82f6;
+    box-shadow: 0 3px 12px rgba(37, 99, 235, 0.3);
+}
+
+#category-filters button:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 600px) {
+    #category-filters {
+        gap: 7px;
+    }
+
+    #category-filters button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
