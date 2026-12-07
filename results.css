@@ -3312,6 +3312,8 @@ body[data-theme="cyberpunk"] #learn-button::before {
 =================================== */
 
 .main-menu {
+    position: relative;
+    isolation: isolate;
     overflow: hidden;
 }
 
