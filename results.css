@@ -3304,3 +3304,100 @@ body[data-theme="cyberpunk"] #learn-button::before {
         transition: none;
     }
 }
+
+
+
+/* ===================================
+   MAIN MENU — SUBTLE DECORATIVE ICONS
+=================================== */
+
+.main-menu {
+    overflow: hidden;
+}
+
+.menu-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.menu-decor {
+    position: absolute;
+    display: block;
+    width: clamp(42px, 6vw, 68px);
+    height: auto;
+    color: #6c9bc9;
+    opacity: 0.15;
+    filter: drop-shadow(0 2px 4px rgba(45, 91, 145, 0.08));
+}
+
+.menu-leaf {
+    top: 22%;
+    left: 3.2%;
+    width: clamp(48px, 6.5vw, 76px);
+    color: #3a9b83;
+    transform: rotate(-12deg);
+}
+
+.menu-tower {
+    top: 45%;
+    right: 3.2%;
+    width: clamp(42px, 5.5vw, 64px);
+    color: #4c83bd;
+}
+
+.menu-skull {
+    bottom: 7%;
+    left: 4%;
+    width: clamp(44px, 5.8vw, 66px);
+    color: #557ba8;
+}
+
+body[data-theme="dark"] .menu-decor {
+    opacity: 0.2;
+    color: #8eb8e8;
+}
+
+body[data-theme="dark"] .menu-leaf {
+    color: #63c6a2;
+}
+
+body[data-theme="cyberpunk"] .menu-decor {
+    opacity: 0.22;
+    color: #00eaf5;
+    filter: drop-shadow(0 0 5px rgba(0, 234, 245, 0.2));
+}
+
+body[data-theme="cyberpunk"] .menu-leaf {
+    color: #66f0c2;
+}
+
+body[data-theme="cyberpunk"] .menu-skull {
+    color: #ff76c8;
+}
+
+@media (max-width: 600px) {
+    .menu-decor {
+        opacity: 0.09;
+    }
+
+    .menu-leaf {
+        top: 15%;
+        left: 1%;
+        width: 42px;
+    }
+
+    .menu-tower {
+        top: 41%;
+        right: 1%;
+        width: 38px;
+    }
+
+    .menu-skull {
+        bottom: 2%;
+        left: 1%;
+        width: 40px;
+    }
+}
