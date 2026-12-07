@@ -4418,3 +4418,140 @@ html[data-menu-preview="retro"] #theme-select {
         font-size: .92rem !important;
     }
 }
+
+
+/* RETRO PREVIEW — restrained minimal pass */
+html[data-menu-preview="retro"] .main-menu {
+    width: min(100%, 1080px) !important;
+    min-height: min(620px, calc(100vh - 72px)) !important;
+    grid-template-columns: minmax(220px, 34%) minmax(0, 66%) !important;
+    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto !important;
+    grid-template-areas:
+        "art title"
+        "art tagline"
+        "art heading"
+        "art difficulty"
+        "shortcuts shortcuts"
+        "footer footer" !important;
+    column-gap: 28px !important;
+    row-gap: 5px !important;
+    padding: 30px 34px 18px !important;
+    border-width: 2px !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.28) !important;
+}
+html[data-menu-preview="retro"] .retro-menu-art {
+    max-width: 300px !important;
+    width: 88% !important;
+    filter: none !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 {
+    font-size: clamp(1.45rem, 2.4vw, 2.15rem) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -.02em !important;
+    text-shadow: 2px 2px 0 #08101c !important;
+}
+html[data-menu-preview="retro"] .main-menu > p {
+    font-size: .88rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    opacity: .88 !important;
+}
+html[data-menu-preview="retro"] .main-menu > h2 {
+    margin: 8px 0 0 !important;
+    padding: 5px 8px !important;
+    border: 0 !important;
+    background: transparent !important;
+    font-size: .76rem !important;
+    letter-spacing: .14em !important;
+    opacity: .8 !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons {
+    padding: 6px 0 0 !important;
+    gap: 8px !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons button {
+    min-height: 48px !important;
+    padding: 6px 8px !important;
+    border: 2px solid rgba(3,13,26,.85) !important;
+    border-radius: 6px !important;
+    font-size: .88rem !important;
+    box-shadow: 2px 2px 0 #020b15 !important;
+    text-shadow: none !important;
+}
+html[data-menu-preview="retro"] .difficulty-icon {
+    width: 19px !important;
+    height: 19px !important;
+    stroke-width: 2 !important;
+}
+html[data-menu-preview="retro"] .menu-shortcuts {
+    margin: 10px 0 0 !important;
+    gap: 7px 10px !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button {
+    min-height: 42px !important;
+    padding: 6px 34px 6px 46px !important;
+    border: 2px solid #168ed0 !important;
+    border-radius: 6px !important;
+    background: #0b3158 !important;
+    box-shadow: 2px 2px 0 #020b15 !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+    font-size: .86rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::before {
+    left: 12px !important;
+    font-size: 1.1rem !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::after {
+    right: 10px !important;
+    font-size: 1.25rem !important;
+}
+html[data-menu-preview="retro"] .retro-menu-footer {
+    margin-top: 6px !important;
+    gap: 9px !important;
+    font-size: .62rem !important;
+    letter-spacing: .1em !important;
+    opacity: .8 !important;
+}
+html[data-menu-preview="retro"] #theme-selector {
+    padding: 3px 6px !important;
+    border-width: 1px !important;
+    box-shadow: none !important;
+}
+html[data-menu-preview="retro"] #theme-selector label,
+html[data-menu-preview="retro"] #theme-select {
+    font-size: .7rem !important;
+}
+@media (max-width: 820px) {
+    html[data-menu-preview="retro"] .main-menu {
+        grid-template-columns: 1fr !important;
+        grid-template-areas: "title" "tagline" "art" "heading" "difficulty" "shortcuts" "footer" !important;
+        min-height: 0 !important;
+        padding: 24px 16px 16px !important;
+        row-gap: 7px !important;
+    }
+    html[data-menu-preview="retro"] .retro-menu-art {
+        width: min(52%, 220px) !important;
+        max-width: 220px !important;
+    }
+    html[data-menu-preview="retro"] .main-menu h1 {
+        font-size: clamp(1.35rem, 4.5vw, 1.9rem) !important;
+    }
+}
+@media (max-width: 540px) {
+    html[data-menu-preview="retro"] .menu-shortcuts {
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    }
+    html[data-menu-preview="retro"] .menu-group-buttons button {
+        min-height: 40px !important;
+        padding-left: 36px !important;
+        font-size: .78rem !important;
+    }
+    html[data-menu-preview="retro"] .menu-group-buttons button::before {
+        left: 8px !important;
+        font-size: .95rem !important;
+    }
+}
