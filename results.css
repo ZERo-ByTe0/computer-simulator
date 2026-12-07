@@ -2985,3 +2985,86 @@ body[data-theme="cyberpunk"] #motherboard-exit-button {
         transition: none;
     }
 }
+
+
+/* ===================================
+   MOTHERBOARD EXPLORER - VISUAL POLISH
+=================================== */
+#motherboard-screen {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 8% 0%, rgba(90,150,230,.10), transparent 36%), linear-gradient(145deg,#fff 0%,#f8fbff 58%,#f1f6ff 100%);
+}
+#motherboard-screen::before {
+    content:""; position:absolute; top:0; left:7%; right:7%; height:3px;
+    background:linear-gradient(90deg,transparent,#5b91db,#45c5b0,transparent); border-radius:0 0 10px 10px;
+}
+.motherboard-heading {position:relative;max-width:720px;margin:0 auto 30px;}
+.motherboard-eyebrow {padding:7px 12px;background:#eaf2ff;border:1px solid #d7e6fb;border-radius:999px;}
+.motherboard-heading h1 {margin-top:8px;font-size:clamp(2.15rem,5vw,3rem);background:linear-gradient(100deg,#18345a 12%,#397ac0 58%,#20a995 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.motherboard-heading p {max-width:590px;margin:10px auto 0;font-size:.94rem;}
+.motherboard-workspace {grid-template-columns:minmax(0,1.55fr) minmax(285px,.78fr);gap:18px;align-items:stretch;margin-top:22px;}
+.motherboard-image-panel {padding:15px;background:linear-gradient(145deg,#f5f8fd,#edf3fb);border-color:#dce7f5;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);}
+.motherboard-image-wrap {min-height:100%;display:grid;align-items:center;isolation:isolate;background-color:#e9f0f9;background-image:linear-gradient(rgba(85,125,175,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(85,125,175,.07) 1px,transparent 1px),radial-gradient(circle at 50% 50%,#f8fbff,#e8eff8);background-size:22px 22px,22px 22px,auto;border:1px solid #d7e3f1;box-shadow:inset 0 0 35px rgba(66,103,153,.08);}
+#motherboard-hotspot-image {position:relative;z-index:0;width:min(100%,610px);margin:0 auto;filter:drop-shadow(0 12px 16px rgba(38,58,86,.12));}
+.motherboard-image-tag {position:absolute;z-index:3;top:12px;left:12px;display:inline-flex;align-items:center;gap:7px;padding:7px 10px;color:#3b5879;background:rgba(255,255,255,.88);border:1px solid rgba(190,208,230,.85);border-radius:8px;box-shadow:0 3px 12px rgba(35,62,95,.08);font-size:.62rem;font-weight:900;letter-spacing:.09em;backdrop-filter:blur(8px);}
+.motherboard-image-tag>span:last-child {color:#8192a9;}
+.motherboard-live-dot {width:7px;height:7px;background:#22b98b;border-radius:50%;box-shadow:0 0 0 3px rgba(34,185,139,.13);}
+.motherboard-hotspot {z-index:1;width:clamp(32px,4.1vw,42px);height:clamp(32px,4.1vw,42px);color:#fff;background:linear-gradient(145deg,#3985e4,#1c57ad);border:3px solid #fff;box-shadow:0 4px 13px rgba(24,75,145,.30),0 0 0 1px rgba(38,91,157,.18);}
+.motherboard-hotspot::after {content:"";position:absolute;inset:-7px;border:1px solid rgba(48,116,199,.28);border-radius:50%;opacity:0;transition:opacity .18s ease,transform .18s ease;transform:scale(.75);}
+.motherboard-hotspot:hover,.motherboard-hotspot:focus-visible {background:linear-gradient(145deg,#18b99a,#087d70);transform:translate(-50%,-50%) scale(1.13);}
+.motherboard-hotspot:hover::after,.motherboard-hotspot:focus-visible::after {opacity:1;transform:scale(1);}
+.motherboard-hotspot.selected {z-index:2;color:#fff;background:linear-gradient(145deg,#16ad8d,#087a69);box-shadow:0 0 0 5px rgba(22,173,141,.17),0 5px 16px rgba(8,105,91,.28);transform:translate(-50%,-50%) scale(1.12);}
+.motherboard-hotspot.selected::after {opacity:1;border-color:rgba(22,173,141,.45);transform:scale(1.05);}
+.motherboard-image-caption {padding:2px 4px 0;font-size:.73rem;}
+.motherboard-info-panel {display:flex;flex-direction:column;padding:23px;background:linear-gradient(160deg,#fff,#f7faff);border-color:#dce7f5;box-shadow:0 10px 28px rgba(40,67,105,.07);}
+.motherboard-panel-topline {display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.motherboard-panel-label {display:inline-flex;align-items:center;gap:7px;color:#4776ad;}
+.motherboard-panel-label::before {content:"";width:7px;height:7px;background:#35b99a;border-radius:2px;transform:rotate(45deg);}
+.motherboard-panel-index {padding:5px 8px;color:#54749c;background:#edf4ff;border:1px solid #dce9fa;border-radius:6px;font-size:.62rem;font-weight:900;letter-spacing:.08em;}
+.motherboard-info-panel h2 {min-height:2.7em;margin:18px 0 8px;font-size:clamp(1.25rem,2vw,1.55rem);letter-spacing:-.025em;}
+#motherboard-part-description {margin:0;font-size:.88rem;line-height:1.72;}
+.motherboard-part-location {position:relative;margin-top:17px;padding:13px 13px 13px 39px;background:#edf4ff;border:1px solid #dce9fa;border-radius:12px;}
+.motherboard-part-location:not(:empty)::before {content:"⌖";position:absolute;left:13px;top:10px;color:#397ac0;font-size:1.1rem;font-weight:900;}
+.motherboard-challenge-status {min-height:74px;display:flex;align-items:center;margin-top:17px;padding:14px;background:linear-gradient(120deg,#f0f6ff,#edf9f7);border:1px solid #dceaf4;border-radius:13px;font-size:.82rem;}
+.motherboard-explorer-actions {margin-top:14px;}
+#motherboard-mode-button,#motherboard-next-button,#motherboard-exit-button {min-height:46px;border-radius:12px;box-shadow:0 5px 12px rgba(40,104,199,.14);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;}
+#motherboard-mode-button:hover,#motherboard-next-button:hover,#motherboard-exit-button:hover {filter:brightness(1.04);transform:translateY(-2px);box-shadow:0 8px 17px rgba(40,104,199,.19);}
+.motherboard-progress-block {margin-top:auto;padding-top:20px;}
+.motherboard-progress-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;color:#718098;font-size:.64rem;font-weight:900;letter-spacing:.08em;}
+.motherboard-progress-heading strong {color:#315b91;font-size:.78rem;letter-spacing:0;font-variant-numeric:tabular-nums;}
+.motherboard-progress-track {height:8px;overflow:hidden;background:#e7edf5;border-radius:999px;}
+.motherboard-progress-fill {width:0;height:100%;background:linear-gradient(90deg,#4b8bea,#35b99a);border-radius:inherit;box-shadow:0 0 10px rgba(53,185,154,.25);transition:width .35s ease;}
+#motherboard-progress-caption {margin:8px 0 0;color:#8593a7;font-size:.72rem;line-height:1.45;}
+#motherboard-back-button {min-width:190px;background:linear-gradient(135deg,#fff,#f2f6fc);}
+body[data-theme="dark"] #motherboard-screen {background:radial-gradient(ellipse at 8% 0%,rgba(73,128,207,.16),transparent 36%),linear-gradient(145deg,#1e293b,#182437 75%,#1c2d43);}
+body[data-theme="dark"] .motherboard-eyebrow {color:#a9caff;background:#263c5b;border-color:#405b7e;}
+body[data-theme="dark"] .motherboard-heading h1 {background:linear-gradient(100deg,#edf4ff,#9bc5ff,#75dfd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+body[data-theme="dark"] .motherboard-image-panel {background:linear-gradient(145deg,#263449,#202e43);border-color:#40516a;}
+body[data-theme="dark"] .motherboard-image-wrap {background-color:#172235;background-image:linear-gradient(rgba(135,167,207,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(135,167,207,.07) 1px,transparent 1px),radial-gradient(circle at 50% 50%,#26364d,#172235);border-color:#40516a;}
+body[data-theme="dark"] .motherboard-image-tag {color:#c5dcff;background:rgba(29,43,63,.9);border-color:#40516a;}
+body[data-theme="dark"] .motherboard-info-panel {background:linear-gradient(160deg,#263449,#202e43);border-color:#40516a;}
+body[data-theme="dark"] .motherboard-panel-index {color:#c5dcff;background:#263c5b;border-color:#405b7e;}
+body[data-theme="dark"] .motherboard-progress-heading strong {color:#9bc5ff;}
+body[data-theme="dark"] .motherboard-progress-track {background:#3a4960;}
+body[data-theme="dark"] #motherboard-progress-caption {color:#aabbd1;}
+body[data-theme="dark"] .motherboard-challenge-status {background:linear-gradient(120deg,#263c5b,#203d42);border-color:#405b7e;}
+body[data-theme="dark"] .motherboard-part-location {background:#263c5b;border-color:#405b7e;}
+body[data-theme="dark"] #motherboard-back-button {background:linear-gradient(135deg,#263c5b,#202e43);}
+body[data-theme="cyberpunk"] #motherboard-screen {background:radial-gradient(ellipse at 8% 0%,rgba(0,234,245,.12),transparent 38%),linear-gradient(145deg,#0f1124,#111a32 75%,#15162f);}
+body[data-theme="cyberpunk"] .motherboard-eyebrow {color:#00eaf5;background:#172342;border-color:#3b6687;}
+body[data-theme="cyberpunk"] .motherboard-heading h1 {background:linear-gradient(100deg,#f2fbff,#00eaf5,#b66bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+body[data-theme="cyberpunk"] .motherboard-image-panel {background:linear-gradient(145deg,#171e3b,#111a32);border-color:#3b567b;}
+body[data-theme="cyberpunk"] .motherboard-image-wrap {background-color:#0a1022;background-image:linear-gradient(rgba(0,234,245,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,234,245,.08) 1px,transparent 1px),radial-gradient(circle at 50% 50%,#1a2947,#0a1022);border-color:#3b6687;}
+body[data-theme="cyberpunk"] .motherboard-image-tag {color:#d5eaff;background:rgba(15,24,49,.92);border-color:#3b6687;}
+body[data-theme="cyberpunk"] .motherboard-info-panel {background:linear-gradient(160deg,#171e3b,#111a32);border-color:#3b567b;}
+body[data-theme="cyberpunk"] .motherboard-panel-index {color:#00eaf5;background:#202b50;border-color:#3b6687;}
+body[data-theme="cyberpunk"] .motherboard-progress-heading strong {color:#00eaf5;}
+body[data-theme="cyberpunk"] .motherboard-progress-track {background:#303b5e;}
+body[data-theme="cyberpunk"] .motherboard-progress-fill {background:linear-gradient(90deg,#00eaf5,#b66bff,#ff4db8);}
+body[data-theme="cyberpunk"] #motherboard-progress-caption {color:#a8bad8;}
+body[data-theme="cyberpunk"] .motherboard-challenge-status {background:linear-gradient(120deg,#202b50,#1c314b);border-color:#3b6687;}
+body[data-theme="cyberpunk"] .motherboard-part-location {background:#202b50;border-color:#3b6687;}
+body[data-theme="cyberpunk"] #motherboard-back-button {background:linear-gradient(135deg,#171e3b,#202b50);}
+@media(max-width:760px){.motherboard-workspace{grid-template-columns:1fr}.motherboard-info-panel{min-height:auto}.motherboard-progress-block{margin-top:20px}.motherboard-image-tag{top:8px;left:8px;padding:6px 8px;font-size:.55rem;}}
+@media(prefers-reduced-motion:reduce){.motherboard-progress-fill,.motherboard-hotspot,.motherboard-hotspot::after,#motherboard-mode-button,#motherboard-next-button,#motherboard-exit-button{transition:none;}}
