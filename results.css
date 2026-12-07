@@ -3466,7 +3466,7 @@ body[data-theme="cyberpunk"] .menu-skull {
     display: none;
 }
 
-body[data-menu-preview="retro"] {
+html[data-menu-preview="retro"] {
     background-color: #071426;
     background-image:
         linear-gradient(rgba(70, 125, 165, 0.10) 1px, transparent 1px),
@@ -3476,7 +3476,7 @@ body[data-menu-preview="retro"] {
     color: #e8edf0;
 }
 
-body[data-menu-preview="retro"] .main-menu {
+html[data-menu-preview="retro"] .main-menu {
     width: min(100%, 900px);
     padding: clamp(28px, 5vw, 54px);
     overflow: hidden;
@@ -3492,7 +3492,7 @@ body[data-menu-preview="retro"] .main-menu {
     font-family: "Courier New", monospace;
 }
 
-body[data-menu-preview="retro"] .main-menu::before {
+html[data-menu-preview="retro"] .main-menu::before {
     content: "PIXEL / RETRO PREVIEW";
     display: inline-block;
     margin: 0 auto 18px;
@@ -3507,11 +3507,11 @@ body[data-menu-preview="retro"] .main-menu::before {
     letter-spacing: .08em;
 }
 
-body[data-menu-preview="retro"] .menu-decorations {
+html[data-menu-preview="retro"] .menu-decorations {
     display: none;
 }
 
-body[data-menu-preview="retro"] .retro-menu-art {
+html[data-menu-preview="retro"] .retro-menu-art {
     display: block;
     float: left;
     width: min(32%, 250px);
@@ -3519,13 +3519,13 @@ body[data-menu-preview="retro"] .retro-menu-art {
     filter: drop-shadow(5px 6px 0 rgba(0,0,0,.35));
 }
 
-body[data-menu-preview="retro"] .retro-menu-art svg {
+html[data-menu-preview="retro"] .retro-menu-art svg {
     display: block;
     width: 100%;
     height: auto;
 }
 
-body[data-menu-preview="retro"] .main-menu h1 {
+html[data-menu-preview="retro"] .main-menu h1 {
     padding-top: 10px;
     color: #f0d9a5;
     font-family: "Courier New", monospace;
@@ -3536,14 +3536,14 @@ body[data-menu-preview="retro"] .main-menu h1 {
     text-shadow: 3px 3px 0 #31516b;
 }
 
-body[data-menu-preview="retro"] .main-menu p {
+html[data-menu-preview="retro"] .main-menu p {
     color: #d7e5ed;
     font-family: "Courier New", monospace;
     font-size: .98rem;
     font-weight: 700;
 }
 
-body[data-menu-preview="retro"] .main-menu > h2 {
+html[data-menu-preview="retro"] .main-menu > h2 {
     clear: both;
     padding: 11px 8px;
     color: #e5eaf0;
@@ -3554,11 +3554,11 @@ body[data-menu-preview="retro"] .main-menu > h2 {
     letter-spacing: .06em;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons {
+html[data-menu-preview="retro"] .difficulty-buttons {
     gap: 12px;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons button {
+html[data-menu-preview="retro"] .difficulty-buttons button {
     min-height: 82px;
     color: #f1eee2;
     background: #173b55;
@@ -3570,60 +3570,60 @@ body[data-menu-preview="retro"] .difficulty-buttons button {
     text-shadow: 1px 1px #101b2b;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons button::before {
+html[data-menu-preview="retro"] .difficulty-buttons button::before {
     display: block;
     font-size: 1.5rem;
     line-height: 1;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons .easy {
+html[data-menu-preview="retro"] .difficulty-buttons .easy {
     color: #e5ffe9;
     background: #176b4b;
     border-color: #72d99b;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons .easy::before {
+html[data-menu-preview="retro"] .difficulty-buttons .easy::before {
     content: "▶";
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons .medium {
+html[data-menu-preview="retro"] .difficulty-buttons .medium {
     color: #fff0c7;
     background: #755522;
     border-color: #e6b94e;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons .medium::before {
+html[data-menu-preview="retro"] .difficulty-buttons .medium::before {
     content: "▂ ▅ ▇";
     letter-spacing: -0.12em;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons .hard {
+html[data-menu-preview="retro"] .difficulty-buttons .hard {
     color: #ffe1e1;
     background: #7b303b;
     border-color: #ef777d;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons .hard::before {
+html[data-menu-preview="retro"] .difficulty-buttons .hard::before {
     content: "☠";
 }
 
-body[data-menu-preview="retro"] .difficulty-icon {
+html[data-menu-preview="retro"] .difficulty-icon {
     display: none;
 }
 
-body[data-menu-preview="retro"] .difficulty-buttons button:hover,
-body[data-menu-preview="retro"] .menu-group-buttons button:hover {
+html[data-menu-preview="retro"] .difficulty-buttons button:hover,
+html[data-menu-preview="retro"] .menu-group-buttons button:hover {
     transform: translate(-1px, -1px);
     box-shadow: 5px 5px 0 #050d18;
     filter: brightness(1.12);
 }
 
-body[data-menu-preview="retro"] .menu-shortcuts {
+html[data-menu-preview="retro"] .menu-shortcuts {
     gap: 12px;
     margin-top: 24px;
 }
 
-body[data-menu-preview="retro"] .menu-group {
+html[data-menu-preview="retro"] .menu-group {
     padding: 12px;
     background: rgba(13, 37, 59, .92);
     border: 2px solid #477fa4;
@@ -3631,19 +3631,19 @@ body[data-menu-preview="retro"] .menu-group {
     box-shadow: 3px 3px 0 #050d18;
 }
 
-body[data-menu-preview="retro"] .menu-group h3 {
+html[data-menu-preview="retro"] .menu-group h3 {
     color: #e7c77e;
     font-family: "Courier New", monospace;
     font-size: .75rem;
     letter-spacing: .08em;
 }
 
-body[data-menu-preview="retro"] .menu-group h3::before {
+html[data-menu-preview="retro"] .menu-group h3::before {
     background: #e7c77e;
     border-radius: 0;
 }
 
-body[data-menu-preview="retro"] .menu-group-buttons button {
+html[data-menu-preview="retro"] .menu-group-buttons button {
     min-height: 48px;
     color: #e9f2f5;
     background: #193d5a;
@@ -3655,29 +3655,29 @@ body[data-menu-preview="retro"] .menu-group-buttons button {
     font-weight: 900;
 }
 
-body[data-menu-preview="retro"] .menu-group-buttons button::before {
+html[data-menu-preview="retro"] .menu-group-buttons button::before {
     color: #aee8f0;
 }
 
-body[data-menu-preview="retro"] #learn-button::before {
+html[data-menu-preview="retro"] #learn-button::before {
     color: #aee8f0;
 }
 
-body[data-menu-preview="retro"] #motherboard-menu-button,
-body[data-menu-preview="retro"] #achievements-menu-button,
-body[data-menu-preview="retro"] #dashboard-menu-button {
+html[data-menu-preview="retro"] #motherboard-menu-button,
+html[data-menu-preview="retro"] #achievements-menu-button,
+html[data-menu-preview="retro"] #dashboard-menu-button {
     text-shadow: 1px 1px #071426;
 }
 
-body[data-menu-preview="retro"] .menu-decor {
+html[data-menu-preview="retro"] .menu-decor {
     display: none;
 }
 
-body[data-menu-preview="retro"] #theme-selector {
+html[data-menu-preview="retro"] #theme-selector {
     color: #e6edf3;
 }
 
-body[data-menu-preview="retro"] #theme-selector select {
+html[data-menu-preview="retro"] #theme-selector select {
     color: #e6edf3;
     background: #102943;
     border: 2px solid #5797bd;
@@ -3685,28 +3685,28 @@ body[data-menu-preview="retro"] #theme-selector select {
 }
 
 @media (max-width: 600px) {
-    body[data-menu-preview="retro"] .main-menu {
+    html[data-menu-preview="retro"] .main-menu {
         padding: 24px 16px;
     }
 
-    body[data-menu-preview="retro"] .retro-menu-art {
+    html[data-menu-preview="retro"] .retro-menu-art {
         float: none;
         width: min(55%, 190px);
         margin: 0 auto 12px;
     }
 
-    body[data-menu-preview="retro"] .main-menu h1 {
+    html[data-menu-preview="retro"] .main-menu h1 {
         padding-top: 0;
     }
 
-    body[data-menu-preview="retro"] .main-menu > h2 {
+    html[data-menu-preview="retro"] .main-menu > h2 {
         margin-top: 20px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body[data-menu-preview="retro"] .difficulty-buttons button,
-    body[data-menu-preview="retro"] .menu-group-buttons button {
+    html[data-menu-preview="retro"] .difficulty-buttons button,
+    html[data-menu-preview="retro"] .menu-group-buttons button {
         transition: none;
     }
 }
