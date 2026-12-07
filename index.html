@@ -149,6 +149,7 @@
         <div class="motherboard-workspace">
             <div class="motherboard-image-panel">
                 <div class="motherboard-image-wrap">
+                    <div class="motherboard-image-tag"><span class="motherboard-live-dot"></span> BOARD MAP <span>· 07 POINTS</span></div>
                     <img
                         id="motherboard-hotspot-image"
                         src="images/motherboard-hotspot.webp"
@@ -160,7 +161,7 @@
             </div>
 
             <aside class="motherboard-info-panel">
-                <span class="motherboard-panel-label">COMPONENT DETAILS</span>
+                <div class="motherboard-panel-topline"><span class="motherboard-panel-label">COMPONENT DETAILS</span><span class="motherboard-panel-index" id="motherboard-panel-index">READY</span></div>
                 <h2 id="motherboard-part-name">Explore the motherboard</h2>
                 <p id="motherboard-part-description">Choose a numbered marker to see the component's name and purpose.</p>
                 <div id="motherboard-part-location" class="motherboard-part-location"></div>
@@ -172,7 +173,16 @@
                     <button id="motherboard-next-button" onclick="nextMotherboardChallenge()" style="display:none;">Next Challenge</button>
                     <button id="motherboard-exit-button" onclick="exitMotherboardChallenge()" style="display:none;">Exit Challenge</button>
                 </div>
-                <p id="motherboard-explored-count" class="motherboard-explored-count">0 of 7 components explored</p>
+                <div class="motherboard-progress-block">
+                    <div class="motherboard-progress-heading">
+                        <span>EXPLORATION PROGRESS</span>
+                        <strong id="motherboard-explored-count">0 / 7</strong>
+                    </div>
+                    <div class="motherboard-progress-track">
+                        <div id="motherboard-progress-fill" class="motherboard-progress-fill"></div>
+                    </div>
+                    <p id="motherboard-progress-caption">Explore all seven marked components.</p>
+                </div>
             </aside>
         </div>
 
