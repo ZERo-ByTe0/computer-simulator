@@ -2055,6 +2055,15 @@ allHardware.forEach(item => {
    LIGHT / DARK / CYBERPUNK THEMES
 =================================== */
 
+// Optional, temporary visual preview: open the site with ?menu=retro.
+// This only changes the main-menu appearance; it does not save or replace the normal theme.
+(function initializeMenuPreview() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("menu") === "retro") {
+        document.body.dataset.menuPreview = "retro";
+    }
+})();
+
 const availableThemes = ["light", "dark", "cyberpunk"];
 
 function applyTheme(theme) {
