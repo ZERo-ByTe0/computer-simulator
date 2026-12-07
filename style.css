@@ -1308,3 +1308,14 @@ body {
         display: none;
     }
 }
+
+/* Add a clear word gap to the desktop menu title. */
+.main-menu h1 span + span {
+    margin-left: 0.2em;
+}
+
+@media (max-width: 520px) {
+    .main-menu h1 span + span {
+        margin-left: 0;
+    }
+}
