@@ -4100,3 +4100,128 @@ html[data-menu-preview="retro"] #theme-select {
         font-size: 1.2rem !important;
     }
 }
+
+
+/* RETRO PREVIEW — compact, organized, minimal sizing pass */
+html[data-menu-preview="retro"] .main-menu {
+    width: min(100%, 1380px) !important;
+    min-height: min(740px, calc(100vh - 56px)) !important;
+    grid-template-columns: minmax(0, 37%) minmax(0, 63%) !important;
+    column-gap: clamp(16px, 2vw, 30px) !important;
+    row-gap: 10px !important;
+    padding: clamp(26px, 3.2vw, 44px) clamp(26px, 3.5vw, 48px) 20px !important;
+}
+html[data-menu-preview="retro"] .retro-menu-art {
+    max-width: 440px !important;
+    width: 94% !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 {
+    font-size: clamp(1.65rem, 3vw, 3.1rem) !important;
+    line-height: 1.16 !important;
+    letter-spacing: -.035em !important;
+    text-shadow: 3px 4px 0 #08101c, 5px 6px 0 #174d79 !important;
+}
+html[data-menu-preview="retro"] .main-menu > p {
+    margin-top: clamp(86px, 8.6vw, 122px) !important;
+    font-size: clamp(1rem, 1.35vw, 1.25rem) !important;
+    line-height: 1.4 !important;
+}
+html[data-menu-preview="retro"] .main-menu > h2 {
+    margin-bottom: 112px !important;
+    padding: 8px 8px 7px !important;
+    font-size: clamp(.88rem, 1.15vw, 1.05rem) !important;
+    letter-spacing: .1em !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons {
+    padding: 9px 11px 11px !important;
+    gap: clamp(8px, 1vw, 13px) !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons button {
+    min-height: clamp(68px, 7vw, 88px) !important;
+    padding: 7px 6px !important;
+    gap: 2px !important;
+    border-width: 4px !important;
+    border-radius: 11px !important;
+    font-size: clamp(1rem, 1.35vw, 1.25rem) !important;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), 3px 4px 0 #020b15 !important;
+}
+html[data-menu-preview="retro"] .difficulty-icon {
+    width: clamp(25px, 2.3vw, 32px) !important;
+    height: clamp(25px, 2.3vw, 32px) !important;
+    stroke-width: 2.6 !important;
+}
+html[data-menu-preview="retro"] .menu-shortcuts {
+    gap: 9px 15px !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button {
+    min-height: clamp(54px, 5.2vw, 68px) !important;
+    padding: 8px 42px 8px 58px !important;
+    border-width: 3px !important;
+    border-radius: 10px !important;
+    font-size: clamp(.98rem, 1.25vw, 1.18rem) !important;
+    line-height: 1.2 !important;
+    box-shadow: inset 0 0 0 2px #36b7ed, 3px 4px 0 #020b15 !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::before {
+    left: 15px !important;
+    font-size: clamp(1.35rem, 2vw, 1.8rem) !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::after {
+    right: 12px !important;
+    font-size: 2rem !important;
+}
+html[data-menu-preview="retro"] .retro-menu-footer {
+    margin-top: 0 !important;
+    font-size: clamp(.72rem, 1vw, .9rem) !important;
+    letter-spacing: .08em !important;
+    gap: 12px !important;
+}
+html[data-menu-preview="retro"] .retro-menu-footer span,
+html[data-menu-preview="retro"] .retro-menu-footer span:last-child {
+    height: 3px !important;
+}
+html[data-menu-preview="retro"] #theme-selector {
+    padding: 5px 8px !important;
+}
+html[data-menu-preview="retro"] #theme-selector label,
+html[data-menu-preview="retro"] #theme-select {
+    font-size: .84rem !important;
+}
+@media (max-width: 900px) {
+    html[data-menu-preview="retro"] .main-menu {
+        padding: 24px 16px 18px !important;
+        row-gap: 10px !important;
+    }
+    html[data-menu-preview="retro"] .main-menu h1 {
+        font-size: clamp(1.55rem, 5vw, 2.5rem) !important;
+    }
+    html[data-menu-preview="retro"] .main-menu > p {
+        margin-top: clamp(78px, 13vw, 110px) !important;
+        font-size: 1rem !important;
+    }
+    html[data-menu-preview="retro"] .main-menu > h2 {
+        margin-bottom: 100px !important;
+        font-size: .95rem !important;
+    }
+    html[data-menu-preview="retro"] .difficulty-buttons button {
+        min-height: 68px !important;
+        font-size: 1rem !important;
+    }
+    html[data-menu-preview="retro"] .menu-group-buttons button {
+        min-height: 56px !important;
+        font-size: 1rem !important;
+    }
+}
+@media (max-width: 540px) {
+    html[data-menu-preview="retro"] .difficulty-buttons {
+        grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+    }
+    html[data-menu-preview="retro"] .difficulty-buttons button {
+        min-height: 62px !important;
+        font-size: .92rem !important;
+    }
+    html[data-menu-preview="retro"] .difficulty-icon {
+        width: 23px !important;
+        height: 23px !important;
+    }
+}
