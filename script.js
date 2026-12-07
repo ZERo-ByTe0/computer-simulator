@@ -345,6 +345,7 @@ let motherboardChallengeMode = false;
 let motherboardChallengeOrder = [];
 let motherboardChallengeIndex = 0;
 let motherboardChallengeScore = 0;
+let motherboardChallengeAnswered = false;
 
 function openMotherboardExplorer() {
     motherboardExplored = new Set();
@@ -352,6 +353,7 @@ function openMotherboardExplorer() {
     motherboardChallengeOrder = [];
     motherboardChallengeIndex = 0;
     motherboardChallengeScore = 0;
+    motherboardChallengeAnswered = false;
 
     renderMotherboardHotspots();
     showMotherboardPart(null);
@@ -412,8 +414,10 @@ function selectMotherboardPart(id) {
         return;
     }
 
-    const target = motherboardParts[motherboardChallengeOrder[motherboardChallengeIndex]];
-    if (!target) return;
+    const target = motherboardParts.find(
+        item => item.id === motherboardChallengeOrder[motherboardChallengeIndex]
+    );
+    if (!target || motherboardChallengeAnswered) return;
 
     if (id !== target.id) {
         el("motherboard-challenge-status").textContent =
@@ -422,6 +426,7 @@ function selectMotherboardPart(id) {
     }
 
     motherboardChallengeScore++;
+    motherboardChallengeAnswered = true;
     motherboardExplored.add(id);
     showMotherboardPart(part);
     el("motherboard-challenge-status").textContent =
@@ -442,6 +447,7 @@ function startMotherboardChallenge() {
     motherboardChallengeOrder = shuffle(motherboardParts.map(part => part.id));
     motherboardChallengeIndex = 0;
     motherboardChallengeScore = 0;
+    motherboardChallengeAnswered = false;
 
     el("motherboard-mode-button").style.display = "none";
     el("motherboard-next-button").style.display = "none";
@@ -458,6 +464,7 @@ function nextMotherboardChallenge() {
     }
 
     motherboardChallengeIndex++;
+    motherboardChallengeAnswered = false;
     const target = motherboardParts.find(
         part => part.id === motherboardChallengeOrder[motherboardChallengeIndex]
     );
@@ -482,6 +489,7 @@ function finishMotherboardChallenge() {
 
 function exitMotherboardChallenge() {
     motherboardChallengeMode = false;
+    motherboardChallengeAnswered = false;
     el("motherboard-mode-button").style.display = "inline-flex";
     el("motherboard-mode-button").textContent = "Start Identification Challenge";
     el("motherboard-next-button").style.display = "none";
