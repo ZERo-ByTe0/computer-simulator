@@ -3457,256 +3457,56 @@ body[data-theme="cyberpunk"] .menu-skull {
 }
 
 
-/* ===================================
-   TEMPORARY PIXEL / RETRO MENU PREVIEW
-   Activate with ?menu=retro. Normal menu is unchanged.
-=================================== */
-
-.retro-menu-art {
-    display: none;
+/* PIXEL / RETRO MENU — FIRST RECREATION; activate with ?menu=retro */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+.retro-menu-art{display:none}
+html[data-menu-preview="retro"]{min-height:100%;color:#f4f0dc;background:#071a31;background-image:linear-gradient(rgba(64,139,190,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(64,139,190,.13) 1px,transparent 1px),radial-gradient(ellipse at 52% 42%,#12345a 0%,#071a31 76%);background-size:16px 16px,16px 16px,auto}
+html[data-menu-preview="retro"] body{min-height:100vh;padding:22px 18px;background:transparent;color:#f4f0dc;font-family:'VT323','Courier New',monospace}
+html[data-menu-preview="retro"] .main-menu{position:relative;display:grid;grid-template-columns:minmax(230px,34%) minmax(0,66%);grid-template-rows:auto auto auto auto auto;align-items:center;column-gap:18px;row-gap:8px;width:min(100%,1120px);min-height:650px;margin:20px auto;padding:34px 34px 25px;overflow:hidden;color:#f4f0dc;background:linear-gradient(rgba(48,104,151,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(48,104,151,.1) 1px,transparent 1px),#091d35;background-size:16px 16px;border:5px solid #397fb2;border-radius:14px;box-shadow:0 0 0 5px #102d4a,0 18px 50px rgba(0,0,0,.55),inset 0 0 0 3px #183c5e;font-family:'VT323','Courier New',monospace}
+html[data-menu-preview="retro"] .main-menu::before{content:"";position:absolute;inset:8px;pointer-events:none;border:2px solid rgba(92,166,215,.25)}
+html[data-menu-preview="retro"] .menu-decorations,html[data-menu-preview="retro"] .menu-group h3{display:none}
+html[data-menu-preview="retro"] .retro-menu-art{display:block;grid-column:1;grid-row:1/span 4;align-self:center;width:100%;margin:0;filter:drop-shadow(6px 7px 0 rgba(0,0,0,.42))}
+html[data-menu-preview="retro"] .retro-menu-art svg{display:block;width:100%;height:auto;image-rendering:pixelated}
+html[data-menu-preview="retro"] .main-menu h1{grid-column:2;grid-row:1;display:flex;flex-direction:column;margin:0;padding:0;color:#f5dda6;font-family:'Press Start 2P','Courier New',monospace;font-size:clamp(1.45rem,3vw,2.5rem);font-weight:400;line-height:1.45;letter-spacing:-.055em;text-align:center;text-shadow:4px 4px 0 #25496a,7px 7px 0 #06101e}
+html[data-menu-preview="retro"] .main-menu h1 span:nth-child(2){color:#9be3f5}
+html[data-menu-preview="retro"] .main-menu>p{grid-column:2;grid-row:2;margin:0 0 10px;color:#f0f1e8;font-size:clamp(1.3rem,2.2vw,1.8rem);text-align:center}
+html[data-menu-preview="retro"] .main-menu>h2{grid-column:2;grid-row:3;margin:0;padding:12px 8px 5px;color:#f4f0dc;background:rgba(5,21,39,.45);border:3px solid #5ca9d7;border-bottom:0;border-radius:9px 9px 0 0;font-family:'Press Start 2P','Courier New',monospace;font-size:clamp(.6rem,1.2vw,.85rem);font-weight:400;text-align:center;text-transform:uppercase}
+html[data-menu-preview="retro"] .difficulty-buttons{grid-column:2;grid-row:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:8px 12px 13px;background:rgba(5,21,39,.45);border:3px solid #5ca9d7;border-top:0;border-radius:0 0 9px 9px}
+html[data-menu-preview="retro"] .difficulty-buttons button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:100px;padding:8px 5px;color:#fff8e6;background:#17416a;border:4px solid #080f1b;border-radius:11px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),4px 5px 0 #030a12;font-family:'VT323','Courier New',monospace;font-size:clamp(1.35rem,2.2vw,1.8rem);font-weight:700;text-shadow:2px 2px #14243a;transition:transform .12s steps(2),filter .12s steps(2)}
+html[data-menu-preview="retro"] .difficulty-buttons .easy{background:#15934f;border-color:#07140f;box-shadow:inset 0 0 0 2px #55d68a,4px 5px 0 #030a12}
+html[data-menu-preview="retro"] .difficulty-buttons .medium{color:#fff4d3;background:#b88625;border-color:#171308;box-shadow:inset 0 0 0 2px #f0c85c,4px 5px 0 #030a12}
+html[data-menu-preview="retro"] .difficulty-buttons .hard{background:#b63843;border-color:#18090d;box-shadow:inset 0 0 0 2px #ef7075,4px 5px 0 #030a12}
+html[data-menu-preview="retro"] .difficulty-buttons button::before{display:block;line-height:1;font-size:2.4rem;font-family:'Courier New',monospace;text-shadow:2px 2px 0 #071321}
+html[data-menu-preview="retro"] .difficulty-buttons .easy::before{content:"▶";color:#72ffd0}
+html[data-menu-preview="retro"] .difficulty-buttons .medium::before{content:"▂ ▅ ▇";color:#ffdc72;letter-spacing:-.13em}
+html[data-menu-preview="retro"] .difficulty-buttons .hard::before{content:"☠";color:#ff9a9d}
+html[data-menu-preview="retro"] .difficulty-icon{display:none}
+html[data-menu-preview="retro"] .menu-shortcuts{grid-column:1/-1;grid-row:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:18px 0 0}
+html[data-menu-preview="retro"] .menu-group,html[data-menu-preview="retro"] .menu-group-buttons{display:contents}
+html[data-menu-preview="retro"] .menu-group-buttons>div{min-width:0}
+html[data-menu-preview="retro"] .menu-group-buttons button{position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:68px;padding:10px 42px 10px 62px;color:#f1f4ef;background:#174477;border:4px solid #07111f;border-radius:10px;box-shadow:inset 0 0 0 2px #72a6d3,4px 5px 0 #030a12;font-family:'VT323','Courier New',monospace;font-size:clamp(1.25rem,2vw,1.65rem);font-weight:700;text-align:left;text-shadow:2px 2px #14243a;transition:transform .12s steps(2),filter .12s steps(2)}
+html[data-menu-preview="retro"] .menu-group-buttons button::after{content:"›";position:absolute;right:15px;top:50%;transform:translateY(-52%);color:#9de5fa;font-size:2.3rem;line-height:1}
+html[data-menu-preview="retro"] .menu-group-buttons button::before{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#b9eaf5;font-family:'Courier New',monospace;font-size:1.75rem;line-height:1}
+html[data-menu-preview="retro"] #learn-button::before{content:"▤"}
+html[data-menu-preview="retro"] #motherboard-menu-button::before{content:"▣"}
+html[data-menu-preview="retro"] #achievements-menu-button::before{content:"🏆"}
+html[data-menu-preview="retro"] #dashboard-menu-button::before{content:"▥";color:#76e1f4}
+html[data-menu-preview="retro"] #theme-selector{top:28px;right:max(28px,calc((100vw - 1120px)/2 + 26px));padding:7px 10px;color:#f4e5b5;background:rgba(7,25,46,.94);border:2px solid #477fa8;border-radius:7px;box-shadow:3px 3px 0 #030a12}
+html[data-menu-preview="retro"] #theme-selector label{color:#f4e5b5;font-family:'VT323','Courier New',monospace;font-size:1.2rem}
+html[data-menu-preview="retro"] #theme-select{color:#e9f5f8;background:#102e4e;border:1px solid #6bafd5;border-radius:4px;font-family:'VT323','Courier New',monospace;font-size:1.1rem}
+html[data-menu-preview="retro"] .main-menu>*{z-index:1}
+html[data-menu-preview="retro"] .difficulty-buttons button:hover,html[data-menu-preview="retro"] .menu-group-buttons button:hover{transform:translate(-2px,-2px);filter:brightness(1.12)}
+html[data-menu-preview="retro"] .difficulty-buttons button:active,html[data-menu-preview="retro"] .menu-group-buttons button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #030a12}
+@media(max-width:760px){
+ html[data-menu-preview="retro"] body{padding:72px 12px 18px}
+ html[data-menu-preview="retro"] .main-menu{grid-template-columns:1fr;grid-template-rows:auto;min-height:0;padding:24px 16px 20px;row-gap:10px}
+ html[data-menu-preview="retro"] .retro-menu-art{grid-column:1;grid-row:auto;width:min(58%,220px);margin:0 auto 2px}
+ html[data-menu-preview="retro"] .main-menu h1,html[data-menu-preview="retro"] .main-menu>p,html[data-menu-preview="retro"] .main-menu>h2,html[data-menu-preview="retro"] .difficulty-buttons,html[data-menu-preview="retro"] .menu-shortcuts{grid-column:1;grid-row:auto}
+ html[data-menu-preview="retro"] .main-menu h1{font-size:clamp(1rem,4vw,1.8rem)}
+ html[data-menu-preview="retro"] .difficulty-buttons{gap:7px;padding:8px}
+ html[data-menu-preview="retro"] .difficulty-buttons button{min-height:76px;font-size:1.2rem}
+ html[data-menu-preview="retro"] .menu-shortcuts{grid-template-columns:1fr;gap:10px;margin-top:12px}
+ html[data-menu-preview="retro"] .menu-group-buttons button{min-height:58px;font-size:1.35rem}
+ html[data-menu-preview="retro"] #theme-selector{top:10px;right:12px}
 }
-
-html[data-menu-preview="retro"] {
-    background-color: #071426;
-    background-image:
-        linear-gradient(rgba(70, 125, 165, 0.10) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(70, 125, 165, 0.10) 1px, transparent 1px),
-        radial-gradient(ellipse at 50% 10%, #183454 0%, #071426 68%);
-    background-size: 18px 18px, 18px 18px, auto;
-    color: #e8edf0;
-}
-
-html[data-menu-preview="retro"] .main-menu {
-    width: min(100%, 900px);
-    padding: clamp(28px, 5vw, 54px);
-    overflow: hidden;
-    color: #e9edf0;
-    background:
-        linear-gradient(rgba(37, 77, 111, 0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 77, 111, 0.12) 1px, transparent 1px),
-        #0b1b30;
-    background-size: 16px 16px;
-    border: 4px solid #397da9;
-    border-radius: 5px;
-    box-shadow: 0 0 0 4px #10243a, 0 16px 50px rgba(0,0,0,.45), inset 0 0 0 2px #142f4a;
-    font-family: "Courier New", monospace;
-}
-
-html[data-menu-preview="retro"] .main-menu::before {
-    content: "PIXEL / RETRO PREVIEW";
-    display: inline-block;
-    margin: 0 auto 18px;
-    padding: 7px 12px;
-    color: #d8e9f2;
-    background: #102943;
-    border: 2px solid #58a7d2;
-    border-radius: 2px;
-    font-family: "Courier New", monospace;
-    font-size: .78rem;
-    font-weight: 900;
-    letter-spacing: .08em;
-}
-
-html[data-menu-preview="retro"] .menu-decorations {
-    display: none;
-}
-
-html[data-menu-preview="retro"] .retro-menu-art {
-    display: block;
-    float: left;
-    width: min(32%, 250px);
-    margin: 4px 22px 10px 0;
-    filter: drop-shadow(5px 6px 0 rgba(0,0,0,.35));
-}
-
-html[data-menu-preview="retro"] .retro-menu-art svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-html[data-menu-preview="retro"] .main-menu h1 {
-    padding-top: 10px;
-    color: #f0d9a5;
-    font-family: "Courier New", monospace;
-    font-size: clamp(2rem, 5vw, 3.6rem);
-    font-weight: 1000;
-    line-height: 1.03;
-    letter-spacing: .025em;
-    text-shadow: 3px 3px 0 #31516b;
-}
-
-html[data-menu-preview="retro"] .main-menu p {
-    color: #d7e5ed;
-    font-family: "Courier New", monospace;
-    font-size: .98rem;
-    font-weight: 700;
-}
-
-html[data-menu-preview="retro"] .main-menu > h2 {
-    clear: both;
-    padding: 11px 8px;
-    color: #e5eaf0;
-    background: #102943;
-    border: 2px solid #6b9fbd;
-    border-radius: 2px;
-    font-family: "Courier New", monospace;
-    letter-spacing: .06em;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons {
-    gap: 12px;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons button {
-    min-height: 82px;
-    color: #f1eee2;
-    background: #173b55;
-    border: 3px solid #8bb6c7;
-    border-radius: 2px;
-    box-shadow: 4px 4px 0 #050d18;
-    font-family: "Courier New", monospace;
-    font-weight: 900;
-    text-shadow: 1px 1px #101b2b;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons button::before {
-    display: block;
-    font-size: 1.5rem;
-    line-height: 1;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons .easy {
-    color: #e5ffe9;
-    background: #176b4b;
-    border-color: #72d99b;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons .easy::before {
-    content: "▶";
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons .medium {
-    color: #fff0c7;
-    background: #755522;
-    border-color: #e6b94e;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons .medium::before {
-    content: "▂ ▅ ▇";
-    letter-spacing: -0.12em;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons .hard {
-    color: #ffe1e1;
-    background: #7b303b;
-    border-color: #ef777d;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons .hard::before {
-    content: "☠";
-}
-
-html[data-menu-preview="retro"] .difficulty-icon {
-    display: none;
-}
-
-html[data-menu-preview="retro"] .difficulty-buttons button:hover,
-html[data-menu-preview="retro"] .menu-group-buttons button:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 #050d18;
-    filter: brightness(1.12);
-}
-
-html[data-menu-preview="retro"] .menu-shortcuts {
-    gap: 12px;
-    margin-top: 24px;
-}
-
-html[data-menu-preview="retro"] .menu-group {
-    padding: 12px;
-    background: rgba(13, 37, 59, .92);
-    border: 2px solid #477fa4;
-    border-radius: 2px;
-    box-shadow: 3px 3px 0 #050d18;
-}
-
-html[data-menu-preview="retro"] .menu-group h3 {
-    color: #e7c77e;
-    font-family: "Courier New", monospace;
-    font-size: .75rem;
-    letter-spacing: .08em;
-}
-
-html[data-menu-preview="retro"] .menu-group h3::before {
-    background: #e7c77e;
-    border-radius: 0;
-}
-
-html[data-menu-preview="retro"] .menu-group-buttons button {
-    min-height: 48px;
-    color: #e9f2f5;
-    background: #193d5a;
-    border: 2px solid #79a9c2;
-    border-radius: 2px;
-    box-shadow: 3px 3px 0 #050d18;
-    font-family: "Courier New", monospace;
-    font-size: .82rem;
-    font-weight: 900;
-}
-
-html[data-menu-preview="retro"] .menu-group-buttons button::before {
-    color: #aee8f0;
-}
-
-html[data-menu-preview="retro"] #learn-button::before {
-    color: #aee8f0;
-}
-
-html[data-menu-preview="retro"] #motherboard-menu-button,
-html[data-menu-preview="retro"] #achievements-menu-button,
-html[data-menu-preview="retro"] #dashboard-menu-button {
-    text-shadow: 1px 1px #071426;
-}
-
-html[data-menu-preview="retro"] .menu-decor {
-    display: none;
-}
-
-html[data-menu-preview="retro"] #theme-selector {
-    color: #e6edf3;
-}
-
-html[data-menu-preview="retro"] #theme-selector select {
-    color: #e6edf3;
-    background: #102943;
-    border: 2px solid #5797bd;
-    border-radius: 2px;
-}
-
-@media (max-width: 600px) {
-    html[data-menu-preview="retro"] .main-menu {
-        padding: 24px 16px;
-    }
-
-    html[data-menu-preview="retro"] .retro-menu-art {
-        float: none;
-        width: min(55%, 190px);
-        margin: 0 auto 12px;
-    }
-
-    html[data-menu-preview="retro"] .main-menu h1 {
-        padding-top: 0;
-    }
-
-    html[data-menu-preview="retro"] .main-menu > h2 {
-        margin-top: 20px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html[data-menu-preview="retro"] .difficulty-buttons button,
-    html[data-menu-preview="retro"] .menu-group-buttons button {
-        transition: none;
-    }
-}
+@media(prefers-reduced-motion:reduce){html[data-menu-preview="retro"] .difficulty-buttons button,html[data-menu-preview="retro"] .menu-group-buttons button{transition:none}}
