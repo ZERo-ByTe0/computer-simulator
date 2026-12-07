@@ -17,9 +17,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=4">
-    <link rel="stylesheet" href="results.css?v=21">
+    <link rel="stylesheet" href="results.css?v=22">
 </head>
 
 <body>
@@ -38,23 +38,43 @@
     <div class="main-menu">
 
         <div class="retro-menu-art" aria-hidden="true">
-            <svg viewBox="0 0 320 270" role="presentation">
-                <g shape-rendering="crispEdges" stroke-linejoin="miter">
-                    <path d="M24 38h10v10H24zM29 28h5v30h-5zM19 43h25v5H19z" fill="#d7ef9a"/>
-                    <path d="M267 24h8v8h-8zM271 12h4v32h-4zM259 28h28v4h-28z" fill="#f2c45d"/>
-                    <path d="M39 60h174v139H39z" fill="#111c2a" stroke="#050b13" stroke-width="9"/>
-                    <path d="M31 51h174v139H31z" fill="#d8c9a8" stroke="#111827" stroke-width="8"/>
-                    <path d="M46 65h144v103H46z" fill="#101f34" stroke="#8d8878" stroke-width="6"/>
-                    <path d="M55 74h126v85H55z" fill="#09254a"/>
-                    <path d="M164 78h10v5h-10zM174 83h5v10h-5z" fill="#69bce9"/>
-                    <path d="M83 98h10v21H83zM145 98h10v21h-10zM94 133h10v5H94zM104 138h30v5h-30zM134 133h10v5h-10z" fill="#f4f1df"/>
-                    <path d="M97 194h45v22H97zM71 213h98v13H71z" fill="#b6aa91" stroke="#111827" stroke-width="6"/>
-                    <path d="M221 101h63v126h-63z" fill="#c9bda0" stroke="#111827" stroke-width="8"/>
-                    <path d="M230 113h45v32h-45z" fill="#1c2a3a" stroke="#77776e" stroke-width="4"/>
-                    <path d="M235 121h35v5h-35zM235 132h35v5h-35zM232 157h42v5h-42zM232 169h42v5h-42z" fill="#b4aa92"/>
-                    <circle cx="264" cy="194" r="7" fill="#26394b" stroke="#eee0bd" stroke-width="3"/>
-                    <path d="M45 229h160l23 29H67z" fill="#d9cba9" stroke="#111827" stroke-width="7"/>
-                    <path d="M61 236h137v7H66zM70 248h10v5H70zM84 248h10v5H84zM98 248h10v5H98zM112 248h10v5h-10zM126 248h10v5h-10zM140 248h10v5h-10zM154 248h10v5h-10z" fill="#27394a"/>
+            <svg viewBox="0 0 560 470" role="presentation">
+                <defs>
+                    <linearGradient id="retro-case" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fff0c9"/><stop offset=".58" stop-color="#d9c8a5"/><stop offset="1" stop-color="#a99a83"/>
+                    </linearGradient>
+                    <linearGradient id="retro-screen" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#123d70"/><stop offset="1" stop-color="#071d3c"/>
+                    </linearGradient>
+                    <linearGradient id="retro-keyboard" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#fff0c9"/><stop offset="1" stop-color="#c9b995"/>
+                    </linearGradient>
+                </defs>
+                <g stroke="#050d19" stroke-width="10" stroke-linejoin="round" stroke-linecap="square">
+                    <path d="M55 132 110 100 388 111 425 146 425 351 388 377 87 357 55 327Z" fill="#8e877a"/>
+                    <path d="M91 87 139 59 408 75 438 111 438 326 408 353 104 339 75 310 75 121Z" fill="url(#retro-case)"/>
+                    <path d="M117 105 146 86 388 97 411 120 411 288 389 311 117 300Z" fill="#b9aa8e" stroke-width="8"/>
+                    <path d="M135 116 160 102 376 111 392 129 392 270 374 286 135 278Z" fill="#091d37" stroke="#111a25" stroke-width="10"/>
+                    <path d="M151 130 173 118 361 126 376 139 376 257 360 270 151 262Z" fill="url(#retro-screen)" stroke="#d8c9a7" stroke-width="7"/>
+                    <path d="M345 132h17v7h-17zM362 139h7v17h-7z" fill="#26c8ee" stroke="none"/>
+                    <path d="M206 177h13v38h-13zM300 177h13v38h-13z" fill="#fff9e9" stroke="none"/>
+                    <path d="M222 235h13v7h-13zM235 242h53v8h-53zM288 235h13v7h-13z" fill="#fff9e9" stroke="none"/>
+                    <path d="M149 300 385 309 401 341 390 354 155 345Z" fill="#b6a88d" stroke-width="8"/>
+                    <path d="M177 312 367 320 375 337 185 330Z" fill="#26364a" stroke-width="5"/>
+                    <path d="M190 317h18v7h-18zM216 318h18v7h-18zM242 319h18v7h-18zM268 320h18v7h-18zM294 321h18v7h-18zM320 322h18v7h-18zM195 328h20v6h-20zM223 329h20v6h-20zM251 330h20v6h-20zM279 331h20v6h-20zM307 332h20v6h-20z" fill="#f5e8c9" stroke="none"/>
+                    <path d="M440 154 475 142 520 158 520 355 488 374 440 356Z" fill="#c9b995"/>
+                    <path d="M454 173h48v36h-48z" fill="#162a3e" stroke-width="7"/>
+                    <path d="M461 182h34v6h-34zM461 194h34v6h-34z" fill="#e7d8b7" stroke="none"/>
+                    <path d="M454 226h48v34h-48z" fill="#162a3e" stroke-width="7"/>
+                    <path d="M461 235h34v6h-34zM461 247h34v6h-34z" fill="#e7d8b7" stroke="none"/>
+                    <circle cx="482" cy="299" r="9" fill="#18304b" stroke="#e8d9b8" stroke-width="5"/>
+                    <path d="M468 330h9v9h-9z" fill="#1b344b" stroke="none"/>
+                </g>
+                <g fill="none" stroke="#f5cf65" stroke-width="7" stroke-linecap="square">
+                    <path d="M35 48h28m-14-14v28M490 50h24m-12-12v24"/>
+                </g>
+                <g fill="#f5cf65">
+                    <path d="m52 13 8 14-8 14-8-14zM526 69l6 11-6 11-6-11z"/>
                 </g>
             </svg>
         </div>
