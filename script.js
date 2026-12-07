@@ -1093,8 +1093,15 @@ function showScreen(name) {
     const menu = document.querySelector(".main-menu");
 
     if (menu) {
+        const isRetroPreview =
+            document.documentElement.dataset.menuPreview === "retro";
+
+        // In the retro preview, keep the menu above the quiz.
+        // The user can scroll down to the quiz instead of the page jumping there.
         menu.style.display =
-            name === "menu" ? "block" : "none";
+            name === "menu" || (isRetroPreview && name === "quiz")
+                ? "block"
+                : "none";
     }
 
     el("learn-screen").style.display =
