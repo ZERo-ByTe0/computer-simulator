@@ -509,12 +509,17 @@ function finishMotherboardChallenge() {
 function exitMotherboardChallenge() {
     motherboardChallengeMode = false;
     motherboardChallengeAnswered = false;
+    motherboardProgressMode = "explore";
+
     el("motherboard-mode-button").style.display = "inline-flex";
     el("motherboard-mode-button").textContent = "Start Identification Challenge";
     el("motherboard-next-button").style.display = "none";
     el("motherboard-exit-button").style.display = "none";
+
     el("motherboard-challenge-status").textContent =
-        "Challenge stopped. You explored " + motherboardExplored.size + " of 7 components.";
+        "Challenge stopped. Your exploration progress is saved. Start a new challenge whenever you're ready.";
+
+    updateMotherboardProgress();
     showMotherboardPart(null);
 }
 
