@@ -1287,7 +1287,24 @@ body {
     }
 }
 
-/* Keep the retro-preview mascot out of the normal OG menu. */
+/* OG MENU — show the small computer illustration on desktop. */
 .retro-menu-art {
-    display: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(34vw, 220px);
+    margin: 0 auto 14px;
+}
+
+.retro-menu-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Keep the existing mobile menu layout unchanged. */
+@media (max-width: 520px) {
+    .retro-menu-art {
+        display: none;
+    }
 }
