@@ -9,7 +9,7 @@
     <title>Computer Simulator</title>
 
     <link rel="stylesheet" href="style.css?v=4">
-    <link rel="stylesheet" href="results.css?v=9">
+    <link rel="stylesheet" href="results.css?v=10">
 </head>
 
 <body>
@@ -54,6 +54,12 @@
         <div class="dashboard-menu-container">
             <button id="dashboard-menu-button" onclick="openDashboard()">
                 📊 Learning Dashboard
+            </button>
+        </div>
+
+        <div class="motherboard-menu-container">
+            <button id="motherboard-menu-button" onclick="openMotherboardExplorer()">
+                🧩 Motherboard Explorer
             </button>
         </div>
 
@@ -129,6 +135,48 @@
         <!-- MAIN MENU BUTTON -->
         <button onclick="goMenu()">Main Menu</button>
 
+    </div>
+
+
+    <!-- MOTHERBOARD HOTSPOT EXPLORER -->
+    <div id="motherboard-screen" style="display: none;">
+        <div class="motherboard-heading">
+            <span class="motherboard-eyebrow">INTERACTIVE HARDWARE LAB</span>
+            <h1>Motherboard Explorer</h1>
+            <p>Click a numbered marker to discover what each motherboard component does.</p>
+        </div>
+
+        <div class="motherboard-workspace">
+            <div class="motherboard-image-panel">
+                <div class="motherboard-image-wrap">
+                    <img
+                        id="motherboard-hotspot-image"
+                        src="images/motherboard-hotspot.webp"
+                        alt="Top-down view of a white desktop motherboard with its components visible"
+                    >
+                    <div id="motherboard-hotspots" aria-label="Clickable motherboard components"></div>
+                </div>
+                <p class="motherboard-image-caption">Select any numbered marker on the motherboard.</p>
+            </div>
+
+            <aside class="motherboard-info-panel">
+                <span class="motherboard-panel-label">COMPONENT DETAILS</span>
+                <h2 id="motherboard-part-name">Explore the motherboard</h2>
+                <p id="motherboard-part-description">Choose a numbered marker to see the component's name and purpose.</p>
+                <div id="motherboard-part-location" class="motherboard-part-location"></div>
+                <div id="motherboard-challenge-status" class="motherboard-challenge-status" aria-live="polite">
+                    Explore all seven marked components, then try the identification challenge.
+                </div>
+                <div class="motherboard-explorer-actions">
+                    <button id="motherboard-mode-button" onclick="startMotherboardChallenge()">Start Identification Challenge</button>
+                    <button id="motherboard-next-button" onclick="nextMotherboardChallenge()" style="display:none;">Next Challenge</button>
+                    <button id="motherboard-exit-button" onclick="exitMotherboardChallenge()" style="display:none;">Exit Challenge</button>
+                </div>
+                <p id="motherboard-explored-count" class="motherboard-explored-count">0 of 7 components explored</p>
+            </aside>
+        </div>
+
+        <button id="motherboard-back-button" onclick="goMenu()">Back to Main Menu</button>
     </div>
 
 
@@ -327,7 +375,7 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
 
 </body>
 
