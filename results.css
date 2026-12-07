@@ -3797,3 +3797,68 @@ html[data-menu-preview="retro"] .menu-group-buttons button:hover {
     html[data-menu-preview="retro"] .menu-shortcuts { grid-template-columns: 1fr !important; }
     html[data-menu-preview="retro"] #theme-selector { top: 10px !important; right: 12px !important; }
 }
+
+
+/* RETRO PREVIEW READABILITY PASS: keep pixel borders/art, sharpen text */
+html[data-menu-preview="retro"] .retro-menu-art svg {
+    image-rendering: auto !important;
+    shape-rendering: geometricPrecision !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 {
+    font-family: 'Arial Black', 'Trebuchet MS', sans-serif !important;
+    font-size: clamp(2rem, 3.8vw, 3.15rem) !important;
+    font-weight: 900 !important;
+    letter-spacing: .015em !important;
+    line-height: 1.12 !important;
+    text-shadow: 3px 3px 0 #25496a, 5px 5px 0 #06101e !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 span:nth-child(2) {
+    margin-top: 3px !important;
+}
+html[data-menu-preview="retro"] .main-menu > p {
+    font-family: 'Trebuchet MS', Arial, sans-serif !important;
+    font-size: clamp(1.05rem, 1.65vw, 1.35rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: .01em !important;
+}
+html[data-menu-preview="retro"] .main-menu > h2 {
+    font-family: 'Trebuchet MS', Arial, sans-serif !important;
+    font-size: clamp(.95rem, 1.5vw, 1.2rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: .08em !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons button {
+    font-family: 'Trebuchet MS', Arial, sans-serif !important;
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem) !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button {
+    font-family: 'Trebuchet MS', Arial, sans-serif !important;
+    font-size: clamp(1.05rem, 1.55vw, 1.3rem) !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    letter-spacing: 0 !important;
+}
+html[data-menu-preview="retro"] #theme-selector label,
+html[data-menu-preview="retro"] #theme-select {
+    font-family: 'Trebuchet MS', Arial, sans-serif !important;
+    font-size: .95rem !important;
+}
+@media (max-width: 760px) {
+    html[data-menu-preview="retro"] .main-menu h1 {
+        font-size: clamp(1.55rem, 6vw, 2.15rem) !important;
+    }
+    html[data-menu-preview="retro"] .main-menu > p {
+        font-size: 1rem !important;
+    }
+    html[data-menu-preview="retro"] .main-menu > h2 {
+        font-size: .9rem !important;
+    }
+    html[data-menu-preview="retro"] .difficulty-buttons button {
+        font-size: 1.05rem !important;
+    }
+    html[data-menu-preview="retro"] .menu-group-buttons button {
+        font-size: 1rem !important;
+    }
+}
