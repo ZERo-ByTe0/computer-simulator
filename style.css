@@ -1270,3 +1270,19 @@ body {
         transition: none;
     }
 }
+
+
+/* MOBILE MENU TITLE FIX
+   Keep the two title words on separate lines so they fit narrow screens. */
+@media (max-width: 520px) {
+    .main-menu h1 {
+        max-width: 100%;
+        font-size: clamp(2rem, 9vw, 2.8rem);
+        line-height: 1.06;
+        letter-spacing: -0.055em;
+    }
+
+    .main-menu h1 span {
+        display: block;
+    }
+}
