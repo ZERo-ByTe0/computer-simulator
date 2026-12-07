@@ -4555,3 +4555,15 @@ html[data-menu-preview="retro"] #theme-select {
         font-size: .95rem !important;
     }
 }
+
+/* RETRO PREVIEW — keep the menu anchored when the quiz appears below it */
+html[data-menu-preview="retro"] body {
+    display: block !important;
+    min-height: 100vh !important;
+}
+html[data-menu-preview="retro"] .main-menu {
+    margin: 0 auto !important;
+}
+html[data-menu-preview="retro"] #quiz-screen {
+    margin: 28px auto 0 !important;
+}
