@@ -39,28 +39,40 @@
             <button class="hard" onclick="startGame('Hard')">Hard</button>
         </div>
 
-        <div class="learn-button-container">
-            <button id="learn-button" onclick="openLearnHardware()">
-                Learn Hardware
-            </button>
-        </div>
+        <div class="menu-shortcuts">
+            <section class="menu-group menu-learning" aria-labelledby="menu-learning-title">
+                <h3 id="menu-learning-title">Learning</h3>
+                <div class="menu-group-buttons">
+                    <div class="learn-button-container">
+                        <button id="learn-button" onclick="openLearnHardware()">
+                            Learn Hardware
+                        </button>
+                    </div>
 
-        <div class="achievement-menu-container">
-            <button id="achievements-menu-button" onclick="openAchievements()">
-                🏆 Achievements
-            </button>
-        </div>
+                    <div class="motherboard-menu-container">
+                        <button id="motherboard-menu-button" onclick="openMotherboardExplorer()">
+                            🧩 Motherboard Explorer
+                        </button>
+                    </div>
+                </div>
+            </section>
 
-        <div class="dashboard-menu-container">
-            <button id="dashboard-menu-button" onclick="openDashboard()">
-                📊 Learning Dashboard
-            </button>
-        </div>
+            <section class="menu-group menu-progress" aria-labelledby="menu-progress-title">
+                <h3 id="menu-progress-title">Your Progress</h3>
+                <div class="menu-group-buttons">
+                    <div class="achievement-menu-container">
+                        <button id="achievements-menu-button" onclick="openAchievements()">
+                            🏆 Achievements
+                        </button>
+                    </div>
 
-        <div class="motherboard-menu-container">
-            <button id="motherboard-menu-button" onclick="openMotherboardExplorer()">
-                🧩 Motherboard Explorer
-            </button>
+                    <div class="dashboard-menu-container">
+                        <button id="dashboard-menu-button" onclick="openDashboard()">
+                            📊 Learning Dashboard
+                        </button>
+                    </div>
+                </div>
+            </section>
         </div>
 
     </div>
