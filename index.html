@@ -8,8 +8,15 @@
 
     <title>Computer Simulator</title>
 
+    <script>
+        // Apply the temporary menu preview before stylesheets render.
+        if (new URLSearchParams(window.location.search).get("menu") === "retro") {
+            document.documentElement.dataset.menuPreview = "retro";
+        }
+    </script>
+
     <link rel="stylesheet" href="style.css?v=4">
-    <link rel="stylesheet" href="results.css?v=16">
+    <link rel="stylesheet" href="results.css?v=17">
 </head>
 
 <body>
