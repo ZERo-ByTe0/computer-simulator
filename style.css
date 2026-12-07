@@ -1286,3 +1286,8 @@ body {
         display: block;
     }
 }
+
+/* Keep the retro-preview mascot out of the normal OG menu. */
+.retro-menu-art {
+    display: none;
+}
