@@ -50,9 +50,30 @@
         <h2>Select Difficulty</h2>
 
         <div class="difficulty-buttons">
-            <button class="easy" onclick="startGame('Easy')">Easy</button>
-            <button class="medium" onclick="startGame('Medium')">Medium</button>
-            <button class="hard" onclick="startGame('Hard')">Hard</button>
+            <button class="easy" onclick="startGame('Easy')">
+                <svg class="difficulty-icon difficulty-leaf" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M39 7C22 6 9 14 8 28c-1 9 5 14 13 13C34 39 40 23 39 7Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+                    <path d="M10 40c8-12 15-19 26-28M20 28l-1-9m9 2 7-1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span>Easy</span>
+            </button>
+            <button class="medium" onclick="startGame('Medium')">
+                <svg class="difficulty-icon difficulty-tower" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M24 13 12 43m12-30 12 30M16 32h16M19 24h10M21 17h6M9 43h30M24 13v30M16 32l16 11m0-11L16 43" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 12Q24 4 32 12M11 7Q24-4 37 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="24" cy="13" r="2.3" fill="currentColor"/>
+                </svg>
+                <span>Medium</span>
+            </button>
+            <button class="hard" onclick="startGame('Hard')">
+                <svg class="difficulty-icon difficulty-skull" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M24 5C13 5 7 13 7 24c0 7 4 12 9 15v5h16v-5c5-3 9-8 9-15C41 13 35 5 24 5Z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/>
+                    <circle cx="17" cy="22" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <circle cx="31" cy="22" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                    <path d="m24 28-4 7h8l-4-7m-6 14v-4m6 4v-4m6 4v-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Hard</span>
+            </button>
         </div>
 
         <div class="menu-shortcuts">
