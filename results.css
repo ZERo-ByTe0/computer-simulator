@@ -3068,3 +3068,239 @@ body[data-theme="cyberpunk"] .motherboard-part-location {background:#202b50;bord
 body[data-theme="cyberpunk"] #motherboard-back-button {background:linear-gradient(135deg,#171e3b,#202b50);}
 @media(max-width:760px){.motherboard-workspace{grid-template-columns:1fr}.motherboard-info-panel{min-height:auto}.motherboard-progress-block{margin-top:20px}.motherboard-image-tag{top:8px;left:8px;padding:6px 8px;font-size:.55rem;}}
 @media(prefers-reduced-motion:reduce){.motherboard-progress-fill,.motherboard-hotspot,.motherboard-hotspot::after,#motherboard-mode-button,#motherboard-next-button,#motherboard-exit-button{transition:none;}}
+
+
+
+/* ===================================
+   MAIN MENU — CLEAN & MINIMAL LAYOUT
+   Reorganizes shortcuts without changing their actions or IDs.
+=================================== */
+
+.main-menu {
+    width: min(100%, 880px);
+    padding: clamp(30px, 5vw, 52px) clamp(24px, 5vw, 58px);
+}
+
+.main-menu::before {
+    margin-bottom: 19px;
+}
+
+.main-menu h1 {
+    font-size: clamp(2.15rem, 5.8vw, 3.65rem);
+    letter-spacing: -0.055em;
+}
+
+.main-menu p {
+    margin: 13px auto 34px;
+}
+
+.main-menu > h2 {
+    margin-bottom: 16px;
+}
+
+.difficulty-buttons {
+    gap: 16px;
+}
+
+.difficulty-buttons button {
+    min-height: 62px;
+    border-radius: 14px;
+}
+
+.menu-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.menu-group {
+    min-width: 0;
+    padding: 17px;
+    background: #f8faff;
+    border: 1px solid #e4ebf5;
+    border-radius: 17px;
+}
+
+.menu-group h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    color: #526782;
+    font-size: 0.76rem;
+    font-weight: 850;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.menu-group h3::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    background: #4b8bea;
+    border-radius: 2px;
+}
+
+.menu-group-buttons {
+    display: grid;
+    gap: 9px;
+}
+
+.menu-group-buttons > div {
+    margin: 0;
+}
+
+.menu-group-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 14px;
+    color: #315b91;
+    background: #fff;
+    border: 1px solid #dce7f5;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 750;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 2px 7px rgba(35, 55, 85, 0.035);
+    transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.menu-group-buttons button:hover {
+    background: #f0f6ff;
+    border-color: #bfd4f0;
+    box-shadow: 0 6px 14px rgba(49, 91, 145, 0.09);
+    transform: translateY(-1px);
+}
+
+.menu-group-buttons button:focus-visible {
+    outline: 3px solid #78a8ed;
+    outline-offset: 3px;
+}
+
+#learn-button::before {
+    content: "▤";
+    margin-right: 1px;
+    color: #397ac0;
+    font-size: 1.05rem;
+}
+
+#learn-button:hover {
+    color: #244f87;
+    background: #f0f6ff;
+    border-color: #bfd4f0;
+    box-shadow: 0 6px 14px rgba(49, 91, 145, 0.09);
+    transform: translateY(-1px);
+}
+
+#learn-button:active {
+    transform: translateY(0) scale(0.99);
+}
+
+body[data-theme="dark"] .menu-group {
+    background: #202e43;
+    border-color: #40516a;
+}
+
+body[data-theme="dark"] .menu-group h3 {
+    color: #b8cbe3;
+}
+
+body[data-theme="dark"] .menu-group h3::before {
+    background: #78a8ed;
+}
+
+body[data-theme="dark"] .menu-group-buttons button {
+    color: #d7e7fb;
+    background: #263c5b;
+    border-color: #405b7e;
+}
+
+body[data-theme="dark"] .menu-group-buttons button:hover {
+    background: #344b6b;
+    border-color: #6689b8;
+}
+
+body[data-theme="dark"] #learn-button::before {
+    color: #9bc5ff;
+}
+
+body[data-theme="cyberpunk"] .menu-group {
+    background: rgba(23, 30, 59, 0.88);
+    border-color: rgba(0, 238, 255, 0.25);
+}
+
+body[data-theme="cyberpunk"] .menu-group h3 {
+    color: #b9c9e7;
+}
+
+body[data-theme="cyberpunk"] .menu-group h3::before {
+    background: #00eaf5;
+    box-shadow: 0 0 8px rgba(0, 234, 245, 0.5);
+}
+
+body[data-theme="cyberpunk"] .menu-group-buttons button {
+    color: #e8faff;
+    background: #171e3b;
+    border-color: #3b567b;
+    box-shadow: 0 0 10px rgba(0, 238, 255, 0.045);
+}
+
+body[data-theme="cyberpunk"] .menu-group-buttons button:hover {
+    background: #202b50;
+    border-color: #00cbd8;
+    box-shadow: 0 0 15px rgba(0, 229, 245, 0.12);
+}
+
+body[data-theme="cyberpunk"] #learn-button::before {
+    color: #00eaf5;
+}
+
+@media (max-width: 600px) {
+    .main-menu {
+        padding: 32px 20px 24px;
+    }
+
+    .main-menu p {
+        margin-bottom: 27px;
+    }
+
+    .menu-shortcuts {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 23px;
+    }
+
+    .menu-group {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 520px) {
+    .main-menu::before {
+        margin-bottom: 17px;
+    }
+
+    .difficulty-buttons {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .difficulty-buttons button {
+        min-height: 54px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-group-buttons button {
+        transition: none;
+    }
+}
