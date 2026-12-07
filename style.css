@@ -1319,3 +1319,14 @@ body {
         margin-left: 0;
     }
 }
+
+/* DESKTOP TITLE FIX — prevent the final letter from being clipped. */
+@media (min-width: 521px) {
+    .main-menu h1 {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        letter-spacing: -0.055em;
+        white-space: nowrap;
+    }
+}
