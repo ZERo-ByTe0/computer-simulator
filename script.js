@@ -270,6 +270,233 @@ let hintUsed = false;
 
 const el = id => document.getElementById(id);
 
+/* ===================================
+   MOTHERBOARD HOTSPOT EXPLORER
+=================================== */
+
+const motherboardParts = [
+    {
+        id: "cpu-socket",
+        number: "01",
+        name: "CPU Socket",
+        x: 52.3,
+        y: 36.6,
+        description: "The CPU socket is the connector that holds the processor and provides its electrical connection to the motherboard.",
+        location: "Near the upper-middle area of this board. The processor is installed here."
+    },
+    {
+        id: "ram-slots",
+        number: "02",
+        name: "DIMM / RAM Slots",
+        x: 68.5,
+        y: 35.5,
+        description: "DIMM slots hold desktop RAM modules. RAM temporarily stores data that the processor needs while programs are running.",
+        location: "The four long, narrow slots to the right of the CPU socket."
+    },
+    {
+        id: "pcie-slot",
+        number: "03",
+        name: "PCI Express Slot",
+        x: 52.8,
+        y: 63.2,
+        description: "PCI Express (PCIe) slots connect expansion cards, such as graphics cards, network cards and capture cards.",
+        location: "The long expansion slot below the CPU and RAM area."
+    },
+    {
+        id: "atx-power",
+        number: "04",
+        name: "24-pin ATX Power",
+        x: 81.5,
+        y: 31.0,
+        description: "The 24-pin ATX connector brings the main power supply connections from the PSU to the motherboard.",
+        location: "Along the right edge of the board, beside the RAM slots."
+    },
+    {
+        id: "cpu-power",
+        number: "05",
+        name: "CPU Power Connector",
+        x: 34.8,
+        y: 14.0,
+        description: "This power connector supplies dedicated power from the PSU to the CPU voltage-regulation circuitry.",
+        location: "Near the top-left edge of the motherboard."
+    },
+    {
+        id: "vrm-heatsink",
+        number: "06",
+        name: "VRM Heatsink",
+        x: 28.0,
+        y: 37.0,
+        description: "The VRM regulates power for the processor. Its heatsink helps remove heat from the voltage-regulation components underneath.",
+        location: "The large covered section to the left of the CPU socket."
+    },
+    {
+        id: "cmos-battery",
+        number: "07",
+        name: "CMOS Battery",
+        x: 71.8,
+        y: 87.0,
+        description: "The CMOS battery helps keep the motherboard's real-time clock running and preserves certain firmware settings when the PC is unplugged.",
+        location: "The round, coin-shaped battery near the lower-right area of this board."
+    }
+];
+
+let motherboardExplored = new Set();
+let motherboardChallengeMode = false;
+let motherboardChallengeOrder = [];
+let motherboardChallengeIndex = 0;
+let motherboardChallengeScore = 0;
+
+function openMotherboardExplorer() {
+    motherboardExplored = new Set();
+    motherboardChallengeMode = false;
+    motherboardChallengeOrder = [];
+    motherboardChallengeIndex = 0;
+    motherboardChallengeScore = 0;
+
+    renderMotherboardHotspots();
+    showMotherboardPart(null);
+    updateMotherboardProgress();
+
+    el("motherboard-mode-button").textContent = "Start Identification Challenge";
+    el("motherboard-mode-button").style.display = "inline-flex";
+    el("motherboard-next-button").style.display = "none";
+    el("motherboard-exit-button").style.display = "none";
+    el("motherboard-challenge-status").textContent =
+        "Explore all seven marked components, then try the identification challenge.";
+
+    showScreen("motherboard");
+}
+
+function renderMotherboardHotspots() {
+    const container = el("motherboard-hotspots");
+    container.replaceChildren();
+
+    motherboardParts.forEach(part => {
+        const marker = document.createElement("button");
+        marker.type = "button";
+        marker.className = "motherboard-hotspot";
+        marker.textContent = part.number;
+        marker.style.left = part.x + "%";
+        marker.style.top = part.y + "%";
+        marker.setAttribute("aria-label", "Marker " + part.number + ": " + part.name);
+        marker.title = part.name;
+        marker.addEventListener("click", () => selectMotherboardPart(part.id));
+        container.appendChild(marker);
+    });
+}
+
+function showMotherboardPart(part) {
+    if (!part) {
+        el("motherboard-part-name").textContent = "Explore the motherboard";
+        el("motherboard-part-description").textContent =
+            "Choose a numbered marker to see the component's name and purpose.";
+        el("motherboard-part-location").textContent = "";
+        return;
+    }
+
+    el("motherboard-part-name").textContent = part.name;
+    el("motherboard-part-description").textContent = part.description;
+    el("motherboard-part-location").textContent = part.location;
+}
+
+function selectMotherboardPart(id) {
+    const part = motherboardParts.find(item => item.id === id);
+    if (!part) return;
+
+    if (!motherboardChallengeMode) {
+        motherboardExplored.add(id);
+        showMotherboardPart(part);
+        el("motherboard-challenge-status").textContent =
+            "Good exploration. Select another marker to learn about the next component.";
+        updateMotherboardProgress();
+        return;
+    }
+
+    const target = motherboardParts[motherboardChallengeOrder[motherboardChallengeIndex]];
+    if (!target) return;
+
+    if (id !== target.id) {
+        el("motherboard-challenge-status").textContent =
+            "Not quite. Find the " + target.name + " marker and try again.";
+        return;
+    }
+
+    motherboardChallengeScore++;
+    motherboardExplored.add(id);
+    showMotherboardPart(part);
+    el("motherboard-challenge-status").textContent =
+        "Correct! You found the " + target.name + ".";
+    el("motherboard-next-button").style.display = "inline-flex";
+    el("motherboard-exit-button").style.display = "inline-flex";
+    updateMotherboardProgress();
+
+    if (motherboardChallengeIndex === motherboardChallengeOrder.length - 1) {
+        el("motherboard-next-button").textContent = "See Results";
+    } else {
+        el("motherboard-next-button").textContent = "Next Challenge";
+    }
+}
+
+function startMotherboardChallenge() {
+    motherboardChallengeMode = true;
+    motherboardChallengeOrder = shuffle(motherboardParts.map(part => part.id));
+    motherboardChallengeIndex = 0;
+    motherboardChallengeScore = 0;
+
+    el("motherboard-mode-button").style.display = "none";
+    el("motherboard-next-button").style.display = "none";
+    el("motherboard-exit-button").style.display = "inline-flex";
+    el("motherboard-challenge-status").textContent =
+        "Find the " + motherboardParts[motherboardChallengeOrder[0]].name + " on the motherboard.";
+    showMotherboardPart(null);
+}
+
+function nextMotherboardChallenge() {
+    if (motherboardChallengeIndex >= motherboardChallengeOrder.length - 1) {
+        finishMotherboardChallenge();
+        return;
+    }
+
+    motherboardChallengeIndex++;
+    const target = motherboardParts.find(
+        part => part.id === motherboardChallengeOrder[motherboardChallengeIndex]
+    );
+
+    el("motherboard-next-button").style.display = "none";
+    el("motherboard-challenge-status").textContent =
+        "Find the " + target.name + " on the motherboard.";
+    showMotherboardPart(null);
+}
+
+function finishMotherboardChallenge() {
+    motherboardChallengeMode = false;
+    el("motherboard-next-button").style.display = "none";
+    el("motherboard-exit-button").style.display = "none";
+    el("motherboard-mode-button").style.display = "inline-flex";
+    el("motherboard-mode-button").textContent = "Try Challenge Again";
+    el("motherboard-challenge-status").textContent =
+        "Challenge complete! You identified " + motherboardChallengeScore +
+        " out of " + motherboardChallengeOrder.length + " components.";
+    showMotherboardPart(null);
+}
+
+function exitMotherboardChallenge() {
+    motherboardChallengeMode = false;
+    el("motherboard-mode-button").style.display = "inline-flex";
+    el("motherboard-mode-button").textContent = "Start Identification Challenge";
+    el("motherboard-next-button").style.display = "none";
+    el("motherboard-exit-button").style.display = "none";
+    el("motherboard-challenge-status").textContent =
+        "Challenge stopped. You explored " + motherboardExplored.size + " of 7 components.";
+    showMotherboardPart(null);
+}
+
+function updateMotherboardProgress() {
+    el("motherboard-explored-count").textContent =
+        motherboardExplored.size + " of " + motherboardParts.length + " components explored";
+}
+
+
 
 /* ===================================
    ACHIEVEMENT SYSTEM
@@ -831,7 +1058,11 @@ function showScreen(name) {
 
     el("dashboard-screen").style.display =
         name === "dashboard" ? "block" : "none";
+
+    el("motherboard-screen").style.display =
+        name === "motherboard" ? "block" : "none";
 }
+
 
 
 /* ===================================
