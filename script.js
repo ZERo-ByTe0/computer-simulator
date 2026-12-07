@@ -388,17 +388,28 @@ function renderMotherboardHotspots() {
 }
 
 function showMotherboardPart(part) {
+    document.querySelectorAll(".motherboard-hotspot").forEach(marker => {
+        marker.classList.toggle(
+            "selected",
+            Boolean(part && marker.getAttribute("aria-label").startsWith("Marker " + part.number + ":"))
+        );
+    });
+
+    const panelIndex = el("motherboard-panel-index");
+
     if (!part) {
         el("motherboard-part-name").textContent = "Explore the motherboard";
         el("motherboard-part-description").textContent =
             "Choose a numbered marker to see the component's name and purpose.";
         el("motherboard-part-location").textContent = "";
+        if (panelIndex) panelIndex.textContent = "READY";
         return;
     }
 
     el("motherboard-part-name").textContent = part.name;
     el("motherboard-part-description").textContent = part.description;
     el("motherboard-part-location").textContent = part.location;
+    if (panelIndex) panelIndex.textContent = "PART " + part.number;
 }
 
 function selectMotherboardPart(id) {
@@ -500,8 +511,21 @@ function exitMotherboardChallenge() {
 }
 
 function updateMotherboardProgress() {
-    el("motherboard-explored-count").textContent =
-        motherboardExplored.size + " of " + motherboardParts.length + " components explored";
+    const explored = motherboardExplored.size;
+    const total = motherboardParts.length;
+    const percent = explored / total * 100;
+
+    el("motherboard-explored-count").textContent = explored + " / " + total;
+
+    const fill = el("motherboard-progress-fill");
+    if (fill) fill.style.width = percent + "%";
+
+    const caption = el("motherboard-progress-caption");
+    if (caption) {
+        caption.textContent = explored === total
+            ? "All components explored. You're ready for the challenge!"
+            : (total - explored) + " more component" + (total - explored === 1 ? "" : "s") + " to discover.";
+    }
 }
 
 
