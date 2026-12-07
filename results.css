@@ -3510,3 +3510,290 @@ html[data-menu-preview="retro"] .difficulty-buttons button:active,html[data-menu
  html[data-menu-preview="retro"] #theme-selector{top:10px;right:12px}
 }
 @media(prefers-reduced-motion:reduce){html[data-menu-preview="retro"] .difficulty-buttons button,html[data-menu-preview="retro"] .menu-group-buttons button{transition:none}}
+
+
+/* ===================================
+   RETRO PREVIEW — CONTRAST + LAYOUT CORRECTION
+   Scoped only to ?menu=retro
+=================================== */
+html[data-menu-preview="retro"],
+html[data-menu-preview="retro"] body {
+    background: #071a31 !important;
+    color: #f4f0dc !important;
+}
+html[data-menu-preview="retro"] body {
+    min-height: 100vh !important;
+    padding: 24px 18px !important;
+    font-family: 'VT323', 'Courier New', monospace !important;
+}
+html[data-menu-preview="retro"] #theme-selector {
+    z-index: 10 !important;
+}
+html[data-menu-preview="retro"] .main-menu {
+    display: grid !important;
+    grid-template-columns: minmax(250px, 36%) minmax(0, 64%) !important;
+    grid-template-rows: auto auto auto auto !important;
+    gap: 12px 22px !important;
+    align-items: center !important;
+    width: min(100%, 1120px) !important;
+    min-height: 650px !important;
+    margin: 18px auto !important;
+    padding: 44px 38px 32px !important;
+    overflow: hidden !important;
+    color: #f4f0dc !important;
+    background:
+        linear-gradient(rgba(68, 130, 177, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(68, 130, 177, .12) 1px, transparent 1px),
+        #091d35 !important;
+    background-size: 18px 18px !important;
+    border: 4px solid #397fb2 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 0 4px #102d4a, 0 18px 50px rgba(0,0,0,.5), inset 0 0 0 2px #183c5e !important;
+}
+html[data-menu-preview="retro"] .main-menu::before {
+    content: none !important;
+    display: none !important;
+}
+html[data-menu-preview="retro"] .main-menu::after {
+    content: none !important;
+    display: none !important;
+}
+html[data-menu-preview="retro"] .menu-decorations,
+html[data-menu-preview="retro"] .menu-group h3 {
+    display: none !important;
+}
+html[data-menu-preview="retro"] .retro-menu-art {
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 / span 3 !important;
+    width: 100% !important;
+    max-width: 370px !important;
+    margin: 0 auto !important;
+    align-self: center !important;
+}
+html[data-menu-preview="retro"] .retro-menu-art svg {
+    width: 100% !important;
+    height: auto !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #f5dda6 !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    -webkit-text-fill-color: #f5dda6 !important;
+    font-family: 'Press Start 2P', 'Courier New', monospace !important;
+    font-size: clamp(1.45rem, 3.05vw, 2.55rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    letter-spacing: -.06em !important;
+    text-align: center !important;
+    text-shadow: 4px 4px 0 #25496a, 7px 7px 0 #06101e !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 span:nth-child(2) {
+    color: #9be3f5 !important;
+    -webkit-text-fill-color: #9be3f5 !important;
+}
+html[data-menu-preview="retro"] .main-menu > p {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    max-width: none !important;
+    margin: 0 0 12px !important;
+    color: #f0f1e8 !important;
+    font-family: 'VT323', 'Courier New', monospace !important;
+    font-size: clamp(1.45rem, 2.3vw, 1.9rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+}
+html[data-menu-preview="retro"] .main-menu > h2 {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    margin: 0 !important;
+    padding: 12px 8px 8px !important;
+    color: #f4f0dc !important;
+    background: rgba(5,21,39,.7) !important;
+    border: 3px solid #5ca9d7 !important;
+    border-bottom: 0 !important;
+    border-radius: 8px 8px 0 0 !important;
+    font-family: 'Press Start 2P', 'Courier New', monospace !important;
+    font-size: clamp(.58rem, 1.1vw, .78rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons {
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 10px 12px 14px !important;
+    background: rgba(5,21,39,.7) !important;
+    border: 3px solid #5ca9d7 !important;
+    border-top: 0 !important;
+    border-radius: 0 0 8px 8px !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons button {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-height: 102px !important;
+    padding: 9px 6px !important;
+    color: #fff8e6 !important;
+    border: 4px solid #080f1b !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.18), 4px 5px 0 #030a12 !important;
+    font-family: 'VT323', 'Courier New', monospace !important;
+    font-size: clamp(1.45rem, 2.1vw, 1.8rem) !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    text-shadow: 2px 2px #14243a !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons .easy {
+    background: #15934f !important;
+    border-color: #07140f !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons .medium {
+    background: #b88625 !important;
+    border-color: #171308 !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons .hard {
+    background: #b63843 !important;
+    border-color: #18090d !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons button::before {
+    display: block !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 2.4rem !important;
+    line-height: 1 !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons .easy::before { content: "▶" !important; color: #72ffd0 !important; }
+html[data-menu-preview="retro"] .difficulty-buttons .medium::before { content: "▂ ▅ ▇" !important; color: #ffdc72 !important; letter-spacing: -.13em !important; }
+html[data-menu-preview="retro"] .difficulty-buttons .hard::before { content: "☠" !important; color: #ff9a9d !important; }
+html[data-menu-preview="retro"] .difficulty-icon { display: none !important; }
+html[data-menu-preview="retro"] .menu-shortcuts {
+    grid-column: 1 / -1 !important;
+    grid-row: 5 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 10px 18px !important;
+    margin: 16px 0 0 !important;
+}
+html[data-menu-preview="retro"] .menu-group,
+html[data-menu-preview="retro"] .menu-group-buttons {
+    display: contents !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons > div {
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-height: 64px !important;
+    margin: 0 !important;
+    padding: 10px 42px 10px 62px !important;
+    color: #f1f4ef !important;
+    background: #174477 !important;
+    border: 4px solid #07111f !important;
+    border-radius: 9px !important;
+    box-shadow: inset 0 0 0 2px #72a6d3, 4px 5px 0 #030a12 !important;
+    font-family: 'VT323', 'Courier New', monospace !important;
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    text-align: left !important;
+    text-shadow: 2px 2px #14243a !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::after {
+    content: "›" !important;
+    position: absolute !important;
+    right: 14px !important;
+    top: 50% !important;
+    transform: translateY(-52%) !important;
+    color: #9de5fa !important;
+    font-size: 2.3rem !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::before {
+    position: absolute !important;
+    left: 16px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: #b9eaf5 !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 1.75rem !important;
+}
+html[data-menu-preview="retro"] #learn-button::before { content: "▤" !important; }
+html[data-menu-preview="retro"] #motherboard-menu-button::before { content: "▣" !important; }
+html[data-menu-preview="retro"] #achievements-menu-button::before { content: "🏆" !important; }
+html[data-menu-preview="retro"] #dashboard-menu-button::before { content: "▥" !important; color: #76e1f4 !important; }
+html[data-menu-preview="retro"] #theme-selector {
+    position: absolute !important;
+    top: 18px !important;
+    right: max(28px, calc((100vw - 1120px)/2 + 24px)) !important;
+    z-index: 20 !important;
+    padding: 7px 10px !important;
+    color: #f4e5b5 !important;
+    background: #0b2340 !important;
+    border: 2px solid #477fa8 !important;
+    border-radius: 7px !important;
+}
+html[data-menu-preview="retro"] #theme-selector label {
+    color: #f4e5b5 !important;
+    font-family: 'VT323', 'Courier New', monospace !important;
+    font-size: 1.25rem !important;
+}
+html[data-menu-preview="retro"] #theme-select {
+    color: #e9f5f8 !important;
+    background: #102e4e !important;
+    border: 1px solid #6bafd5 !important;
+    font-family: 'VT323', 'Courier New', monospace !important;
+    font-size: 1.15rem !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons button:hover,
+html[data-menu-preview="retro"] .menu-group-buttons button:hover {
+    transform: translate(-2px,-2px) !important;
+    filter: brightness(1.12) !important;
+}
+@media (max-width: 760px) {
+    html[data-menu-preview="retro"] body { padding: 68px 12px 16px !important; }
+    html[data-menu-preview="retro"] .main-menu {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto !important;
+        min-height: 0 !important;
+        padding: 26px 16px 20px !important;
+    }
+    html[data-menu-preview="retro"] .retro-menu-art {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+        width: min(58%, 230px) !important;
+    }
+    html[data-menu-preview="retro"] .main-menu h1,
+    html[data-menu-preview="retro"] .main-menu > p,
+    html[data-menu-preview="retro"] .main-menu > h2,
+    html[data-menu-preview="retro"] .difficulty-buttons,
+    html[data-menu-preview="retro"] .menu-shortcuts {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+    html[data-menu-preview="retro"] .main-menu h1 { font-size: clamp(1.05rem, 4vw, 1.7rem) !important; }
+    html[data-menu-preview="retro"] .menu-shortcuts { grid-template-columns: 1fr !important; }
+    html[data-menu-preview="retro"] #theme-selector { top: 10px !important; right: 12px !important; }
+}
