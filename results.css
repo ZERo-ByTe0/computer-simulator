@@ -3849,3 +3849,254 @@ html[data-menu-preview="retro"] .menu-group-buttons button:active {
     html[data-menu-preview="retro"] .difficulty-buttons button { min-height: 78px; }
     html[data-menu-preview="retro"] .menu-group-buttons button { min-height: 54px; }
 }
+
+
+/* ==========================================================
+   RETRO MENU — HIGH FIDELITY PIXEL ART PASS
+   Only active on ?menu=retro. Main site menu is untouched.
+========================================================== */
+html[data-menu-preview="retro"],
+html[data-menu-preview="retro"] body {
+    background-color: #061a32 !important;
+    background-image:
+        linear-gradient(rgba(30, 99, 157, .16) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(30, 99, 157, .16) 2px, transparent 2px),
+        radial-gradient(ellipse at center, #0b2b50 0%, #06182d 78%) !important;
+    background-size: 28px 28px, 28px 28px, auto !important;
+}
+html[data-menu-preview="retro"] body {
+    min-height: 100vh !important;
+    padding: 28px 22px !important;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif !important;
+}
+html[data-menu-preview="retro"] .main-menu {
+    width: min(100%, 1500px) !important;
+    min-height: min(820px, calc(100vh - 56px)) !important;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto auto !important;
+    grid-template-areas:
+        "art title"
+        "shortcuts shortcuts"
+        "footer footer" !important;
+    column-gap: clamp(18px, 2.4vw, 38px) !important;
+    row-gap: 14px !important;
+    padding: clamp(30px, 4vw, 58px) clamp(28px, 4vw, 62px) 24px !important;
+    border: 7px solid #087fce !important;
+    border-radius: 22px !important;
+    background-color: #071d38 !important;
+    background-image:
+        linear-gradient(rgba(35, 108, 169, .14) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(35, 108, 169, .14) 2px, transparent 2px),
+        linear-gradient(180deg, rgba(7, 34, 64, .96), rgba(4, 23, 45, .99)) !important;
+    background-size: 28px 28px, 28px 28px, auto !important;
+    box-shadow: 0 0 0 5px #123b62, 0 20px 60px rgba(0,0,0,.55), inset 0 0 0 3px #1d5c8b !important;
+}
+html[data-menu-preview="retro"] .main-menu::before {
+    inset: 9px !important;
+    border: 2px solid rgba(62, 158, 220, .28) !important;
+}
+html[data-menu-preview="retro"] .retro-menu-art {
+    grid-area: art !important;
+    align-self: center !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 !important;
+    filter: drop-shadow(8px 12px 0 rgba(0,0,0,.32)) !important;
+}
+html[data-menu-preview="retro"] .retro-menu-art svg {
+    width: 100% !important;
+    height: auto !important;
+    shape-rendering: geometricPrecision !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 {
+    grid-area: title !important;
+    align-self: start !important;
+    margin: 4px 0 0 !important;
+    gap: 0 !important;
+    font-family: "Silkscreen", "Courier New", monospace !important;
+    font-size: clamp(2rem, 4.1vw, 4.25rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.025em !important;
+    color: #ffedc6 !important;
+    -webkit-text-fill-color: #ffedc6 !important;
+    text-shadow: 4px 5px 0 #08101c, 7px 8px 0 #174d79 !important;
+}
+html[data-menu-preview="retro"] .main-menu h1 span:nth-child(2) {
+    color: #4ce1f1 !important;
+    -webkit-text-fill-color: #4ce1f1 !important;
+}
+html[data-menu-preview="retro"] .main-menu > p {
+    grid-area: title !important;
+    align-self: start !important;
+    margin: clamp(108px, 11vw, 160px) 0 0 !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+    font-size: clamp(1.25rem, 2vw, 1.9rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    color: #f6f4ed !important;
+    text-align: center !important;
+}
+html[data-menu-preview="retro"] .main-menu > h2 {
+    grid-area: title !important;
+    align-self: end !important;
+    margin: 0 0 150px !important;
+    padding: 10px 8px !important;
+    border: 3px solid #25b9ed !important;
+    border-bottom: 0 !important;
+    border-radius: 12px 12px 0 0 !important;
+    color: #f5f3e9 !important;
+    background: rgba(4, 25, 49, .8) !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+    font-size: clamp(1.1rem, 1.7vw, 1.5rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons {
+    grid-area: title !important;
+    align-self: end !important;
+    margin: 0 0 0 !important;
+    padding: 12px 14px 14px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+    gap: clamp(8px, 1.4vw, 18px) !important;
+    border: 3px solid #25b9ed !important;
+    border-radius: 0 0 12px 12px !important;
+    background: rgba(4, 25, 49, .82) !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons button {
+    min-height: clamp(90px, 10vw, 132px) !important;
+    gap: 4px !important;
+    border: 5px solid #07111f !important;
+    border-radius: 16px !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+    font-size: clamp(1.25rem, 2vw, 1.85rem) !important;
+    font-weight: 700 !important;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.35) !important;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.22), 5px 7px 0 #020b15 !important;
+}
+html[data-menu-preview="retro"] .difficulty-buttons .easy { background: #08b94d !important; }
+html[data-menu-preview="retro"] .difficulty-buttons .medium { background: #f2b600 !important; }
+html[data-menu-preview="retro"] .difficulty-buttons .hard { background: #ed2539 !important; }
+html[data-menu-preview="retro"] .difficulty-icon {
+    width: clamp(34px, 3.3vw, 48px) !important;
+    height: clamp(34px, 3.3vw, 48px) !important;
+    stroke-width: 3 !important;
+}
+html[data-menu-preview="retro"] .menu-shortcuts {
+    grid-area: shortcuts !important;
+    grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+    gap: 12px 22px !important;
+    margin: 0 !important;
+}
+html[data-menu-preview="retro"] .menu-group,
+html[data-menu-preview="retro"] .menu-group-buttons,
+html[data-menu-preview="retro"] .menu-group-buttons > div {
+    display: contents !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button {
+    min-height: clamp(66px, 7vw, 92px) !important;
+    padding: 10px 54px 10px 76px !important;
+    border: 5px solid #06101d !important;
+    border-radius: 14px !important;
+    background: linear-gradient(180deg, #1457a6, #073d86) !important;
+    box-shadow: inset 0 0 0 3px #36b7ed, 5px 7px 0 #020b15 !important;
+    color: #fff !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+    font-size: clamp(1.25rem, 1.9vw, 1.8rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: .01em !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::before {
+    left: 22px !important;
+    font-family: "Segoe UI Symbol", sans-serif !important;
+    font-size: clamp(2rem, 3vw, 2.8rem) !important;
+    color: #e9f5ff !important;
+}
+html[data-menu-preview="retro"] .menu-group-buttons button::after {
+    right: 20px !important;
+    color: #38d8f4 !important;
+    font-size: 3rem !important;
+    font-weight: 900 !important;
+}
+html[data-menu-preview="retro"] #learn-button::before { content: "▤" !important; }
+html[data-menu-preview="retro"] #motherboard-menu-button::before { content: "▣" !important; }
+html[data-menu-preview="retro"] #achievements-menu-button::before { content: "🏆" !important; }
+html[data-menu-preview="retro"] #dashboard-menu-button::before { content: "▥" !important; color: #62e8ff !important; }
+html[data-menu-preview="retro"] .retro-menu-footer {
+    grid-area: footer !important;
+    margin: 2px 0 0 !important;
+    gap: 18px !important;
+    color: #ffdc32 !important;
+    font-family: "Silkscreen", "Courier New", monospace !important;
+    font-size: clamp(.9rem, 1.5vw, 1.25rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: .04em !important;
+    text-shadow: 3px 3px 0 #080e18 !important;
+}
+html[data-menu-preview="retro"] .retro-menu-footer span,
+html[data-menu-preview="retro"] .retro-menu-footer span:last-child {
+    height: 5px !important;
+    background: #ffda28 !important;
+}
+html[data-menu-preview="retro"] #theme-selector {
+    top: 14px !important;
+    right: max(18px, calc((100vw - 1500px)/2 + 24px)) !important;
+    padding: 7px 10px !important;
+    border: 3px solid #168ed0 !important;
+    border-radius: 8px !important;
+    background: #082747 !important;
+    box-shadow: 3px 4px 0 #020b15 !important;
+}
+html[data-menu-preview="retro"] #theme-selector label,
+html[data-menu-preview="retro"] #theme-select {
+    color: #fff !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+    font-size: 1rem !important;
+}
+html[data-menu-preview="retro"] #theme-select {
+    background: #0b3158 !important;
+    border: 1px solid #39bdec !important;
+}
+@media (max-width: 900px) {
+    html[data-menu-preview="retro"] body { padding: 72px 14px 18px !important; }
+    html[data-menu-preview="retro"] .main-menu {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: auto !important;
+        grid-template-areas: "title" "art" "shortcuts" "footer" !important;
+        min-height: 0 !important;
+        padding: 28px 18px 22px !important;
+    }
+    html[data-menu-preview="retro"] .main-menu h1 {
+        font-size: clamp(1.8rem, 6vw, 3rem) !important;
+    }
+    html[data-menu-preview="retro"] .main-menu > p {
+        margin-top: clamp(88px, 16vw, 130px) !important;
+        font-size: 1.2rem !important;
+    }
+    html[data-menu-preview="retro"] .main-menu > h2 {
+        margin-bottom: 130px !important;
+        font-size: 1.1rem !important;
+    }
+    html[data-menu-preview="retro"] .difficulty-buttons {
+        margin-bottom: 0 !important;
+    }
+    html[data-menu-preview="retro"] .retro-menu-art {
+        width: min(75%, 380px) !important;
+        margin: 0 auto !important;
+    }
+    html[data-menu-preview="retro"] .menu-shortcuts {
+        grid-template-columns: 1fr !important;
+    }
+}
+@media (max-width: 540px) {
+    html[data-menu-preview="retro"] .difficulty-buttons {
+        grid-template-columns: 1fr !important;
+    }
+    html[data-menu-preview="retro"] .menu-group-buttons button {
+        font-size: 1.2rem !important;
+    }
+}
