@@ -341,6 +341,8 @@ const motherboardParts = [
 ];
 
 let motherboardExplored = new Set();
+let motherboardChallengeProgress = new Set();
+let motherboardProgressMode = "explore";
 let motherboardChallengeMode = false;
 let motherboardChallengeOrder = [];
 let motherboardChallengeIndex = 0;
@@ -349,6 +351,8 @@ let motherboardChallengeAnswered = false;
 
 function openMotherboardExplorer() {
     motherboardExplored = new Set();
+    motherboardChallengeProgress = new Set();
+    motherboardProgressMode = "explore";
     motherboardChallengeMode = false;
     motherboardChallengeOrder = [];
     motherboardChallengeIndex = 0;
@@ -417,6 +421,7 @@ function selectMotherboardPart(id) {
     if (!part) return;
 
     if (!motherboardChallengeMode) {
+        motherboardProgressMode = "explore";
         motherboardExplored.add(id);
         showMotherboardPart(part);
         el("motherboard-challenge-status").textContent =
@@ -438,7 +443,7 @@ function selectMotherboardPart(id) {
 
     motherboardChallengeScore++;
     motherboardChallengeAnswered = true;
-    motherboardExplored.add(id);
+    motherboardChallengeProgress.add(id);
     showMotherboardPart(part);
     el("motherboard-challenge-status").textContent =
         "Correct! You found the " + target.name + ".";
@@ -455,6 +460,9 @@ function selectMotherboardPart(id) {
 
 function startMotherboardChallenge() {
     motherboardChallengeMode = true;
+    motherboardProgressMode = "challenge";
+    motherboardChallengeProgress = new Set();
+    updateMotherboardProgress();
     motherboardChallengeOrder = shuffle(motherboardParts.map(part => part.id));
     motherboardChallengeIndex = 0;
     motherboardChallengeScore = 0;
@@ -511,20 +519,31 @@ function exitMotherboardChallenge() {
 }
 
 function updateMotherboardProgress() {
-    const explored = motherboardExplored.size;
+    const isChallengeProgress = motherboardProgressMode === "challenge";
+    const progressCount = isChallengeProgress
+        ? motherboardChallengeProgress.size
+        : motherboardExplored.size;
     const total = motherboardParts.length;
-    const percent = explored / total * 100;
+    const percent = progressCount / total * 100;
 
-    el("motherboard-explored-count").textContent = explored + " / " + total;
+    el("motherboard-explored-count").textContent = progressCount + " / " + total;
 
     const fill = el("motherboard-progress-fill");
     if (fill) fill.style.width = percent + "%";
 
     const caption = el("motherboard-progress-caption");
     if (caption) {
-        caption.textContent = explored === total
-            ? "All components explored. You're ready for the challenge!"
-            : (total - explored) + " more component" + (total - explored === 1 ? "" : "s") + " to discover.";
+        if (isChallengeProgress) {
+            caption.textContent = progressCount === total
+                ? "Challenge complete! You identified all seven components."
+                : (total - progressCount) + " correct identification" +
+                    (total - progressCount === 1 ? "" : "s") + " remaining.";
+        } else {
+            caption.textContent = progressCount === total
+                ? "All components explored. You're ready for the challenge!"
+                : (total - progressCount) + " more component" +
+                    (total - progressCount === 1 ? "" : "s") + " to discover.";
+        }
     }
 }
 
