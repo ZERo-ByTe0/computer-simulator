@@ -2083,6 +2083,13 @@ function applyTheme(theme) {
     if (selector) {
         selector.value = selectedTheme;
     }
+
+    // Keep the preview's segmented theme controls synchronized with the saved theme.
+    document.querySelectorAll(".theme-pill").forEach(button => {
+        const isActive = button.dataset.themeValue === selectedTheme;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+    });
 }
 
 
