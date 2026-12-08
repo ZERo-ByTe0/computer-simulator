@@ -10,15 +10,16 @@
 
     <script>
         // Apply the temporary menu preview before stylesheets render.
-        if (new URLSearchParams(window.location.search).get("menu") === "retro") {
-            document.documentElement.dataset.menuPreview = "retro";
+        const menuPreview = new URLSearchParams(window.location.search).get("menu");
+        if (menuPreview === "retro" || menuPreview === "nostalgic") {
+            document.documentElement.dataset.menuPreview = menuPreview;
         }
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
     <link rel="stylesheet" href="results.css?v=26">
 </head>
 
