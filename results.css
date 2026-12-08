@@ -4669,3 +4669,7 @@ html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .theme-pill.act
         transition: none;
     }
 }
+
+
+/* Keep the added controls out of the original and legacy retro menus. */
+.theme-pill { display: none; }
