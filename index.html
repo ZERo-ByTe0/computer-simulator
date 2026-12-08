@@ -9,10 +9,13 @@
     <title>Computer Simulator</title>
 
     <script>
-        // Apply the temporary menu preview before stylesheets render.
+        // Use the nostalgic menu as the default homepage.
+        // Keep the previous layouts available through explicit preview URLs.
         const menuPreview = new URLSearchParams(window.location.search).get("menu");
-        if (menuPreview === "retro" || menuPreview === "nostalgic") {
-            document.documentElement.dataset.menuPreview = menuPreview;
+        if (menuPreview === "retro") {
+            document.documentElement.dataset.menuPreview = "retro";
+        } else if (menuPreview !== "original") {
+            document.documentElement.dataset.menuPreview = "nostalgic";
         }
     </script>
 
