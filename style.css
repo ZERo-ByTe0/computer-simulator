@@ -1330,3 +1330,227 @@ body {
         white-space: nowrap;
     }
 }
+
+
+/* =========================================================
+   NOSTALGIC MENU EXPERIMENT
+   Isolated preview: ?menu=nostalgic
+   Does not affect the default OG menu or existing retro preview.
+========================================================= */
+
+html[data-menu-preview="nostalgic"] body {
+    background: #eee7d8;
+}
+
+html[data-menu-preview="nostalgic"] .main-menu {
+    position: relative;
+    width: min(100%, 840px);
+    padding: clamp(30px, 5vw, 50px) clamp(22px, 5vw, 52px) 26px;
+    text-align: center;
+    background-color: #fffbf4;
+    background-image:
+        linear-gradient(rgba(196,181,148,.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,181,148,.22) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 3px solid #1d3557;
+    border-radius: 22px;
+    box-shadow: 0 12px 0 #d8cfb8, 0 22px 45px rgba(27,42,58,.12);
+}
+
+html[data-menu-preview="nostalgic"] .main-menu::before {
+    content: "❖ HARDWARE / IDENTIFICATION / QUIZ ❖";
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 6px 16px;
+    color: #e8f3ff;
+    background: #1d3557;
+    border: 2px solid #1d3557;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+html[data-menu-preview="nostalgic"] .retro-menu-art {
+    width: min(34vw, 220px);
+    margin: 0 auto 14px;
+}
+
+html[data-menu-preview="nostalgic"] .main-menu h1 {
+    margin: 0 auto;
+    color: #1d3557;
+    background: none;
+    -webkit-text-fill-color: #1d3557;
+    font-size: clamp(2.1rem, 5.2vw, 3.45rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    text-shadow: 2px 2px 0 #d8cfb8, 4px 4px 0 rgba(29,53,87,.12);
+    white-space: nowrap;
+}
+
+html[data-menu-preview="nostalgic"] .main-menu h1 span + span { margin-left: .2em; }
+
+html[data-menu-preview="nostalgic"] .main-menu > p {
+    margin: 14px auto 30px;
+    color: #4f6075;
+    font-size: clamp(.98rem, 2vw, 1.12rem);
+}
+
+html[data-menu-preview="nostalgic"] .main-menu > h2 {
+    margin: 0 0 14px;
+    color: #3c4d63;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+html[data-menu-preview="nostalgic"] .difficulty-buttons { gap: 14px; }
+
+html[data-menu-preview="nostalgic"] .difficulty-buttons button {
+    min-height: 88px;
+    border: 2px solid #1d3557;
+    border-radius: 15px;
+    box-shadow: 0 5px 0 #1d3557;
+}
+
+html[data-menu-preview="nostalgic"] .difficulty-buttons button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #1d3557;
+}
+
+html[data-menu-preview="nostalgic"] .difficulty-buttons button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #1d3557;
+}
+
+html[data-menu-preview="nostalgic"] .menu-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+    margin-top: 26px;
+    text-align: left;
+}
+
+html[data-menu-preview="nostalgic"] .menu-group {
+    padding: 16px;
+    background: rgba(255,251,244,.94);
+    border: 2px solid #d8cfb8;
+    border-radius: 16px;
+}
+
+html[data-menu-preview="nostalgic"] .menu-group-buttons button {
+    background: #fff;
+    border: 2px solid #1d3557;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 #d8cfb8;
+}
+
+html[data-menu-preview="nostalgic"] .menu-group-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #1d3557;
+}
+
+html[data-menu-preview="nostalgic"] .retro-menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px dashed #cbbd9e;
+    color: #4f6075;
+    font-size: .78rem;
+    letter-spacing: .14em;
+}
+
+html[data-menu-preview="nostalgic"] .retro-menu-footer span {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background: #cbbd9e;
+}
+
+/* Dark palette */
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .main-menu {
+    background-color: #182232;
+    background-image:
+        linear-gradient(rgba(120,168,237,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(120,168,237,.08) 1px,transparent 1px);
+    border-color: #4a6282;
+    box-shadow: 0 12px 0 #0d1420,0 24px 60px rgba(0,0,0,.4);
+}
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .main-menu h1 {
+    color: #edf4ff;
+    -webkit-text-fill-color: #edf4ff;
+    text-shadow: 2px 2px 0 #0d1420,4px 4px 0 rgba(120,168,237,.25);
+}
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .main-menu > p,
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .main-menu > h2,
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .retro-menu-footer { color: #c0cee2; }
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .menu-group {
+    background: #1e2b3f;
+    border-color: #3a4e69;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .menu-group-buttons button {
+    color: #edf4ff;
+    background: #26364d;
+    border-color: #6b85aa;
+    box-shadow: 0 4px 0 #0d1420;
+}
+
+/* Cyberpunk palette */
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .main-menu {
+    background-color: #0d1024;
+    background-image:
+        linear-gradient(rgba(0,238,255,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,77,184,.08) 1px,transparent 1px);
+    border: 2px solid #00eef5;
+    box-shadow: 0 0 28px rgba(0,238,255,.16),0 10px 0 #1a1036;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .main-menu::before {
+    color: #071321;
+    background: #00eef5;
+    border-color: #00eef5;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .main-menu h1 {
+    background: linear-gradient(100deg,#00f5ff,#b66bff 55%,#ff4db8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .main-menu > p,
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .main-menu > h2,
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .retro-menu-footer { color: #c5d4f2; }
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .menu-group {
+    background: #151b36;
+    border-color: #3b6687;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .menu-group-buttons button {
+    color: #e6f7ff;
+    background: #172342;
+    border-color: #00aebc;
+    box-shadow: 0 4px 0 #050712,0 0 12px rgba(0,238,255,.08);
+}
+
+/* Compact screens */
+@media (max-width: 600px) {
+    html[data-menu-preview="nostalgic"] .main-menu {
+        padding: 28px 20px 22px;
+    }
+    html[data-menu-preview="nostalgic"] .main-menu h1 {
+        white-space: normal;
+        font-size: clamp(1.9rem,8vw,2.7rem);
+    }
+    html[data-menu-preview="nostalgic"] .main-menu h1 span {
+        display: block;
+    }
+    html[data-menu-preview="nostalgic"] .main-menu h1 span + span {
+        margin-left: 0;
+    }
+    html[data-menu-preview="nostalgic"] .menu-shortcuts {
+        grid-template-columns: 1fr;
+    }
+    html[data-menu-preview="nostalgic"] .retro-menu-art { display: none; }
+}
