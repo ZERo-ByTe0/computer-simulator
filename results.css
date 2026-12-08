@@ -4673,3 +4673,98 @@ html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .theme-pill.act
 
 /* Keep the added controls out of the original and legacy retro menus. */
 .theme-pill { display: none; }
+
+
+/* =========================================================
+   NOSTALGIC PREVIEW — THEME CONTROL & ACCESSIBILITY POLISH
+   Scoped only to ?menu=nostalgic
+========================================================= */
+
+html[data-menu-preview="nostalgic"] #theme-selector {
+    top: 12px;
+    right: 20px;
+    border: 2px solid #1d3557 !important;
+    box-shadow: 0 3px 0 #d8cfb8, 0 8px 18px rgba(27,42,58,.10) !important;
+}
+
+html[data-menu-preview="nostalgic"] .theme-pill {
+    min-height: 40px;
+}
+
+html[data-menu-preview="nostalgic"] .theme-pill.active {
+    color: #fffbf4;
+    background: #1d3557;
+    border-color: #1d3557;
+    box-shadow: 0 2px 0 rgba(27,42,58,.28);
+}
+
+/* Dark theme */
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] #theme-selector {
+    background: #1e293b !important;
+    border-color: #4a6282 !important;
+    box-shadow: 0 3px 0 #0d1420, 0 8px 18px rgba(0,0,0,.35) !important;
+}
+
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .theme-pill.active {
+    color: #f5d58d;
+    background: #3b5578;
+    border-color: #9ab9e4;
+    box-shadow: 0 2px 0 #0d1420;
+}
+
+/* Cyberpunk theme */
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] #theme-selector {
+    background: #0f1124 !important;
+    border-color: #00eef5 !important;
+    box-shadow: 0 0 14px rgba(0,229,245,.20), 0 3px 0 #1a1036 !important;
+}
+
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .theme-pill.active {
+    color: #00f5ff;
+    background: #222d5c;
+    border-color: #00f5ff;
+    box-shadow: 0 0 10px rgba(0,238,255,.24);
+}
+
+/* Keyboard focus remains visible in every theme. */
+html[data-menu-preview="nostalgic"] .theme-pill:focus-visible,
+html[data-menu-preview="nostalgic"] .main-menu .difficulty-buttons button:focus-visible,
+html[data-menu-preview="nostalgic"] .main-menu .menu-group-buttons button:focus-visible {
+    outline: 3px solid #2868c7;
+    outline-offset: 3px;
+}
+
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .theme-pill:focus-visible,
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .main-menu .difficulty-buttons button:focus-visible,
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .main-menu .menu-group-buttons button:focus-visible {
+    outline-color: #9bc5ff;
+}
+
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .theme-pill:focus-visible,
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .main-menu .difficulty-buttons button:focus-visible,
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .main-menu .menu-group-buttons button:focus-visible {
+    outline: 2px solid #ff4db8;
+    outline-offset: 3px;
+}
+
+/* Keep the selector clear of the menu and preserve comfortable tap targets. */
+@media (max-width: 900px) {
+    html[data-menu-preview="nostalgic"] #theme-selector {
+        top: 10px;
+        right: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    html[data-menu-preview="nostalgic"] #theme-selector {
+        top: 8px;
+        right: 10px;
+        padding: 3px;
+    }
+
+    html[data-menu-preview="nostalgic"] .theme-pill {
+        min-height: 40px;
+        padding: 6px 9px;
+        font-size: .74rem;
+    }
+}
