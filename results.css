@@ -4567,3 +4567,105 @@ html[data-menu-preview="retro"] .main-menu {
 html[data-menu-preview="retro"] #quiz-screen {
     margin: 28px auto 0 !important;
 }
+
+
+/* ==========================================================
+   NOSTALGIC PREVIEW — SEGMENTED THEME CONTROL
+   Only visible on ?menu=nostalgic; the original selector stays
+   unchanged on the default menu and ?menu=retro.
+========================================================== */
+html[data-menu-preview="nostalgic"] #theme-selector {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    background: #fffbf4 !important;
+    border: 2px solid #d8cfb8 !important;
+    border-radius: 999px !important;
+    box-shadow: 0 4px 0 #d8cfb8, 0 8px 20px rgba(27,42,58,.08) !important;
+}
+html[data-menu-preview="nostalgic"] #theme-selector label,
+html[data-menu-preview="nostalgic"] #theme-select {
+    display: none !important;
+}
+html[data-menu-preview="nostalgic"] .theme-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: #3c4d63;
+    background: transparent;
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .15s ease;
+}
+html[data-menu-preview="nostalgic"] .theme-pill:hover {
+    background: rgba(29,53,87,.07);
+}
+html[data-menu-preview="nostalgic"] .theme-pill.active {
+    color: #1d3557;
+    background: #fff;
+    border-color: #d8cfb8;
+    box-shadow: 0 2px 6px rgba(27,42,58,.08);
+}
+html[data-menu-preview="nostalgic"] .theme-pill:focus-visible {
+    outline: 3px solid #5686c9;
+    outline-offset: 2px;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] #theme-selector {
+    background: #1e293b !important;
+    border-color: #465873 !important;
+    box-shadow: 0 4px 0 #0d1420, 0 8px 20px rgba(0,0,0,.3) !important;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .theme-pill {
+    color: #aab8cc;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .theme-pill:hover {
+    background: rgba(255,255,255,.07);
+}
+html[data-menu-preview="nostalgic"] body[data-theme="dark"] .theme-pill.active {
+    color: #f5d58d;
+    background: #33455e;
+    border-color: #5a7091;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] #theme-selector {
+    background: #0f1124 !important;
+    border-color: #00cbd8 !important;
+    box-shadow: 0 0 16px rgba(0,229,245,.18) !important;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .theme-pill {
+    color: #a8bad8;
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .theme-pill:hover {
+    color: #fff;
+    background: rgba(0,238,255,.08);
+}
+html[data-menu-preview="nostalgic"] body[data-theme="cyberpunk"] .theme-pill.active {
+    color: #00f5ff;
+    background: #1a2347;
+    border-color: rgba(0,238,255,.55);
+    box-shadow: 0 0 10px rgba(0,238,255,.2);
+}
+@media (max-width: 520px) {
+    html[data-menu-preview="nostalgic"] #theme-selector {
+        top: 10px;
+        right: 10px;
+        padding: 3px;
+    }
+    html[data-menu-preview="nostalgic"] .theme-pill {
+        gap: 4px;
+        padding: 6px 8px;
+        font-size: .7rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-menu-preview="nostalgic"] .theme-pill {
+        transition: none;
+    }
+}
