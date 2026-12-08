@@ -20,14 +20,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=10">
-    <link rel="stylesheet" href="results.css?v=26">
+    <link rel="stylesheet" href="results.css?v=27">
 </head>
 
 <body>
 
     <!-- THEME SELECTOR -->
-    <div id="theme-selector">
+    <div id="theme-selector" role="group" aria-label="Choose colour theme">
         <label for="theme-select">Theme</label>
+        <button type="button" class="theme-pill" data-theme-value="light" onclick="changeTheme('light')" aria-pressed="false">
+            ☀️ <span>Light</span>
+        </button>
+        <button type="button" class="theme-pill" data-theme-value="dark" onclick="changeTheme('dark')" aria-pressed="false">
+            🌙 <span>Dark</span>
+        </button>
+        <button type="button" class="theme-pill" data-theme-value="cyberpunk" onclick="changeTheme('cyberpunk')" aria-pressed="false">
+            ⚡ <span>Cyberpunk</span>
+        </button>
         <select id="theme-select" onchange="changeTheme(this.value)" aria-label="Choose colour theme">
             <option value="light">☀️ Light</option>
             <option value="dark">🌙 Dark</option>
